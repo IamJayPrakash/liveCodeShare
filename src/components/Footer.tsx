@@ -21,9 +21,9 @@ export function Footer() {
           <div className="flex flex-col">
             <div className="flex items-center mb-4">
               <Code className="mr-2 text-primary h-6 w-6" />
-              <h3 className="text-xl font-bold tracking-tight text-foreground">
+              <h2 className="text-xl font-bold tracking-tight text-foreground">
                 LiveCode<span className="text-primary">Share</span>
-              </h3>
+              </h2>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Collaborate on code in real-time with developers around the world.
@@ -73,7 +73,7 @@ export function Footer() {
           <div className="flex flex-col">
             <div className="flex items-center mb-5">
               <FileCode className="mr-2 text-primary h-4 w-4" />
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Resources</h3>
+              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">Resources</h2>
             </div>
             <nav className="flex flex-col space-y-3">
               <Link
@@ -104,7 +104,7 @@ export function Footer() {
           <div className="flex flex-col">
             <div className="flex items-center mb-5">
               <Sparkles className="mr-2 text-primary h-4 w-4" />
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Support</h3>
+              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">Support</h2>
             </div>
             <nav className="flex flex-col space-y-3">
               <Link
@@ -142,7 +142,7 @@ export function Footer() {
           <div className="flex flex-col">
             <div className="flex items-center mb-5">
               <Sparkles className="mr-2 text-primary h-4 w-4" />
-              <h3 className="text-sm font-semibold text-foreground uppercase tracking-wider">Settings</h3>
+              <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">Settings</h2>
             </div>
             <div className="flex flex-col space-y-3">
               <p className="text-sm text-muted-foreground mb-2">Toggle between light and dark mode</p>

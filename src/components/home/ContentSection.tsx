@@ -119,8 +119,10 @@ export function ContentSection() {
               return (
                 <button
                   key={tab.id}
+                  id={`workflow-tab-${tab.id}`}
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="workflow-tabpanel"
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
@@ -147,7 +149,12 @@ export function ContentSection() {
         </motion.div>
 
         {/* Scroll-Parallax Split Showcase Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div
+          id="workflow-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`workflow-tab-${activeTab}`}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+        >
           <motion.div style={{ y: leftY }} className="lg:col-span-7">
             <div className="rounded-2xl bg-card text-card-foreground border border-border p-5 sm:p-7 md:p-10 shadow-sm">
               <AnimatePresence mode="wait">

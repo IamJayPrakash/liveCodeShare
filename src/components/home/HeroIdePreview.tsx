@@ -202,8 +202,10 @@ export function HeroIdePreview() {
           return (
             <button
               key={snippet.id}
+              id={`hero-ide-tab-${snippet.id}`}
               role="tab"
               aria-selected={isActive}
+              aria-controls="hero-ide-panel"
               type="button"
               onClick={() => {
                 setActiveId(snippet.id);
@@ -222,7 +224,12 @@ export function HeroIdePreview() {
       </div>
 
       {/* Code Viewport with Simulated Collaborator Cursor */}
-      <div className="p-4 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto min-h-[240px] relative">
+      <div
+        id="hero-ide-panel"
+        role="tabpanel"
+        aria-labelledby={`hero-ide-tab-${active.id}`}
+        className="p-4 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto min-h-[240px] relative"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={active.id}

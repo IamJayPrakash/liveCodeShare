@@ -58,6 +58,7 @@ export default function RoomPageClient({ roomId }: RoomPageClientProps) {
 
       {/* Main Content Area: Fills remaining height */}
       <div className="flex-1 relative w-full overflow-hidden">
+        <h1 className="sr-only">LiveCodeShare Collaborative Room {roomId}</h1>
         <CodeEditor roomId={roomId} />
       </div>
     </div>

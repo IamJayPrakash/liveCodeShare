@@ -111,6 +111,7 @@ export function HowItWorksSection() {
           <Button
             size="lg"
             onClick={launchRoom}
+            data-agent-action="try-room-now"
             className="shrink-0 w-fit gap-2 rounded-full font-semibold"
           >
             <Plus size={16} aria-hidden="true" />
@@ -126,11 +127,13 @@ export function HowItWorksSection() {
               {WALKTHROUGH_STEPS.map((step) => {
                 const isSelected = activeStep === step.id;
                 return (
-                  <button
+                    <button
                     key={step.id}
+                    id={`walkthrough-tab-${step.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    aria-controls="walkthrough-stage"
                     onClick={() => {
                       setActiveStep(step.id);
                       setIsPlaying(false);
@@ -163,6 +166,7 @@ export function HowItWorksSection() {
                 alt="Illustration of LiveCodeShare isometric editor showing Create Room button, shared /room/8f4c2a19 URL connected to Maya and Alex cursors, and live terminal output"
                 width={1280}
                 height={720}
+                sizes="(max-width: 1024px) 100vw, 460px"
                 className="w-full h-auto object-cover"
               />
               <div className="px-4 py-2.5 border-t border-zinc-800 flex items-center justify-between text-[11px] text-zinc-400">
@@ -216,7 +220,12 @@ export function HowItWorksSection() {
               </div>
 
               {/* Animated Stage */}
-              <div className="p-4 sm:p-6 md:p-8 min-h-[320px] sm:min-h-[380px] flex flex-col justify-between bg-grid-pattern">
+              <div
+                id="walkthrough-stage"
+                role="tabpanel"
+                aria-labelledby={`walkthrough-tab-${activeStep}`}
+                className="p-4 sm:p-6 md:p-8 min-h-[320px] sm:min-h-[380px] flex flex-col justify-between bg-grid-pattern"
+              >
                 <AnimatePresence mode="wait">
                   {activeStep === 0 && (
                     <motion.div

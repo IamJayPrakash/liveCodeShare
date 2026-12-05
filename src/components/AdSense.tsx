@@ -30,7 +30,7 @@ export function AdSense() {
             async
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9129390699994968"
             crossOrigin="anonymous"
-            strategy="afterInteractive"
+            strategy="lazyOnload"
         />
     );
 }

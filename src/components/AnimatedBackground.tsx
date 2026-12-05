@@ -64,12 +64,17 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     let width = window.innerWidth;
     let height = containerRef.current?.offsetHeight || window.innerHeight;
     let points: Point[] = [];
     let target: Target = { x: width / 2, y: height / 2 };
-    let animateHeader = true;
-    let animationFrameId: number;
+    let isVisible = false;
+    let animationFrameId = 0;
 
     function getDistance(p1: Point | Target, p2: Point | Target) {
       return Math.pow(p1.x - p2.x, 2) + Math.pow(p1.y - p2.y, 2);
@@ -83,11 +88,14 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
       canvas!.width = width;
       canvas!.height = height;
 
+      const cols = width < 768 ? 10 : 15;
+      const rows = width < 768 ? 8 : 12;
+
       points = [];
-      for (let x = 0; x < width; x += width / 20) {
-        for (let y = 0; y < height; y += height / 20) {
-          const px = x + (Math.random() * width) / 20;
-          const py = y + (Math.random() * height) / 20;
+      for (let x = 0; x < width; x += width / cols) {
+        for (let y = 0; y < height; y += height / rows) {
+          const px = x + (Math.random() * width) / cols;
+          const py = y + (Math.random() * height) / rows;
           points.push({ x: px, originX: px, y: py, originY: py });
         }
       }
@@ -137,7 +145,7 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
     }
 
     function animate() {
-      if (animateHeader && ctx) {
+      if (isVisible && ctx) {
         ctx.clearRect(0, 0, width, height);
         points.forEach((point) => {
           const dist = getDistance(target, point);
@@ -158,8 +166,10 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
           drawLines(point);
           point.circle?.draw();
         });
+        animationFrameId = requestAnimationFrame(animate);
+      } else {
+        animationFrameId = 0;
       }
-      animationFrameId = requestAnimationFrame(animate);
     }
 
     function mouseMove(e: MouseEvent) {
@@ -167,28 +177,44 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
       target.y = e.pageY || e.clientY + document.body.scrollTop + document.documentElement.scrollTop;
     }
 
-    function scrollCheck() {
-      animateHeader = document.body.scrollTop <= height;
-    }
-
     function resize() {
+      gsap.killTweensOf(points);
       initHeader();
+      points.forEach(shiftPoint);
     }
 
     initHeader();
-    animate();
     points.forEach(shiftPoint);
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && containerRef.current
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isVisible = Boolean(entry?.isIntersecting);
+              if (isVisible && !animationFrameId) {
+                animate();
+              }
+            },
+            { threshold: 0.05 },
+          )
+        : null;
+
+    if (observer && containerRef.current) {
+      observer.observe(containerRef.current);
+    } else {
+      isVisible = true;
+      animate();
+    }
 
     if (!('ontouchstart' in window)) {
       window.addEventListener('mousemove', mouseMove);
     }
-    window.addEventListener('scroll', scrollCheck);
     window.addEventListener('resize', resize);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      observer?.disconnect();
       window.removeEventListener('mousemove', mouseMove);
-      window.removeEventListener('scroll', scrollCheck);
       window.removeEventListener('resize', resize);
       gsap.killTweensOf(points);
     };

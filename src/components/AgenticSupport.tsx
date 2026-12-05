@@ -20,7 +20,9 @@ const SUPPORTED_LANGUAGES = [
   'kotlin',
   'scala',
   'r',
-];
+] as const;
+
+const ROOM_ID_PATTERN = /^[a-zA-Z0-9_-]{1,64}$/;
 
 interface WebMcpToolDefinition {
   name: string;
@@ -32,11 +34,12 @@ interface WebMcpToolDefinition {
 interface ModelContextLike {
   registerTool?: (tool: WebMcpToolDefinition) => void;
   unregisterTool?: (name: string) => void;
+  provideContext?: (context: { tools: WebMcpToolDefinition[] }) => void;
 }
 
 /**
  * Registers WebMCP tools in agentic browsers that expose `navigator.modelContext`.
- * Safely no-ops in standard browsers.
+ * Supports desktop and mobile agentic browsers; safely no-ops in standard browsers.
  */
 export function AgenticSupport() {
   const router = useRouter();
@@ -44,7 +47,7 @@ export function AgenticSupport() {
   useEffect(() => {
     const nav = navigator as Navigator & { modelContext?: ModelContextLike };
     const modelContext = nav.modelContext;
-    if (!modelContext?.registerTool) {
+    if (!modelContext?.registerTool && !modelContext?.provideContext) {
       return;
     }
 
@@ -71,15 +74,15 @@ export function AgenticSupport() {
           properties: {
             roomId: {
               type: 'string',
-              description: 'The room identifier to join.',
+              description: 'Alphanumeric/dash/underscore room identifier (1-64 chars).',
             },
           },
           required: ['roomId'],
         },
         execute: (input) => {
           const roomId = typeof input.roomId === 'string' ? input.roomId.trim() : '';
-          if (!roomId) {
-            return { error: 'roomId is required' };
+          if (!roomId || !ROOM_ID_PATTERN.test(roomId)) {
+            return { error: 'Valid roomId (1-64 characters: letters, numbers, -, _) is required' };
           }
           router.push(`/room/${roomId}`);
           return { roomId, url: `/room/${roomId}` };
@@ -87,22 +90,82 @@ export function AgenticSupport() {
       },
       {
         name: 'list_supported_languages',
-        description: 'List all programming languages supported for live code execution.',
+        description: 'List all 15 programming languages supported for live code execution.',
         inputSchema: {
           type: 'object',
           properties: {},
         },
-        execute: () => ({ languages: SUPPORTED_LANGUAGES }),
+        execute: () => ({ languages: [...SUPPORTED_LANGUAGES] }),
+      },
+      {
+        name: 'execute_code',
+        description: 'Compile and execute code via LiveCodeShare in any supported language.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            language: {
+              type: 'string',
+              enum: [...SUPPORTED_LANGUAGES],
+              description: 'Programming language ID.',
+            },
+            code: {
+              type: 'string',
+              description: 'Source code to execute.',
+            },
+          },
+          required: ['language', 'code'],
+        },
+        execute: async (input) => {
+          const language = typeof input.language === 'string' ? input.language.trim() : '';
+          const code = typeof input.code === 'string' ? input.code : '';
+          if (!language || !code.trim()) {
+            return { ok: false, error: 'Both language and non-empty code are required' };
+          }
+          const res = await fetch('/api/execute', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ language, code }),
+          });
+          return res.json();
+        },
+      },
+      {
+        name: 'get_platform_info',
+        description:
+          'Get LiveCodeShare routes, LLMs documentation endpoints, and capabilities for agents.',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+        },
+        execute: () => ({
+          name: 'LiveCodeShare',
+          docs: { llmsTxt: '/llms.txt', llmsFullTxt: '/llms-full.txt' },
+          routes: ['/', '/room/demo', '/about', '/faq', '/help', '/contact'],
+          languages: [...SUPPORTED_LANGUAGES],
+        }),
       },
     ];
 
     const registeredNames: string[] = [];
-    for (const tool of tools) {
+    if (modelContext.registerTool) {
+      for (const tool of tools) {
+        try {
+          modelContext.unregisterTool?.(tool.name);
+        } catch {
+          // Ignore if not previously registered
+        }
+        try {
+          modelContext.registerTool(tool);
+          registeredNames.push(tool.name);
+        } catch {
+          // Ignore duplicate or unsupported tool registration errors
+        }
+      }
+    } else if (modelContext.provideContext) {
       try {
-        modelContext.registerTool(tool);
-        registeredNames.push(tool.name);
+        modelContext.provideContext({ tools });
       } catch {
-        // Ignore duplicate or unsupported tool registration errors
+        // Ignore unsupported context provision errors
       }
     }
 

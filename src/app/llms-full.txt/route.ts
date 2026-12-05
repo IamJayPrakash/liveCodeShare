@@ -112,7 +112,6 @@ Checks reachability of the configured Socket.IO server (\`NEXT_PUBLIC_SOCKET_URL
 \`\`\`json
 {
   "status": "healthy",
-  "socketUrl": "http://localhost:3001",
   "message": "Socket server is reachable"
 }
 \`\`\`
@@ -142,11 +141,13 @@ The standalone WebSocket server (\`socket-server/index.js\`) manages rooms in me
 
 For AI browser agents interacting with the UI:
 
-- **WebMCP (\`navigator.modelContext\`):** When supported by the browser, LiveCodeShare registers tools:
+- **WebMCP (\`navigator.modelContext\`):** When supported by desktop or mobile agentic browsers (\`registerTool\` / \`provideContext\`), LiveCodeShare registers tools:
   - \`create_collaboration_room\` — Generates a room ID and navigates to \`/room/{roomId}\`.
-  - \`join_collaboration_room\` — Navigates to \`/room/{roomId}\` for a provided \`roomId\`.
+  - \`join_collaboration_room\` — Validates and navigates to \`/room/{roomId}\` for a provided \`roomId\`.
   - \`list_supported_languages\` — Returns the 15 supported runnable language identifiers.
-- **Action Attributes:** Primary room launcher controls carry \`data-agent-action="create-room"\` and \`data-agent-action="join-room"\`.
+  - \`execute_code\` — Compiles and executes source code across any of the 15 supported languages via \`POST /api/execute\`.
+  - \`get_platform_info\` — Returns platform routes, documentation URLs, and supported runtimes.
+- **Action Attributes:** Primary room launcher controls carry \`data-agent-action="create-room"\`, \`data-agent-action="join-room"\`, and \`data-agent-action="try-room-now"\`.
 
 ---
 
