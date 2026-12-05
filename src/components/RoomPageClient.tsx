@@ -57,9 +57,9 @@ export default function RoomPageClient({ roomId }: RoomPageClientProps) {
       <Header roomId={roomId} userCount={userCount} />
 
       {/* Main Content Area: Fills remaining height */}
-      <main className="flex-1 relative w-full overflow-hidden">
+      <div className="flex-1 relative w-full overflow-hidden">
         <CodeEditor roomId={roomId} />
-      </main>
+      </div>
     </div>
   );
 }

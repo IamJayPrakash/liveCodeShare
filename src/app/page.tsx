@@ -17,6 +17,7 @@ import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { HeroIdePreview } from '@/components/home/HeroIdePreview';
 import { LanguageMarquee } from '@/components/home/LanguageMarquee';
 import { MetricsStrip } from '@/components/home/MetricsStrip';
+import { HowItWorksSection } from '@/components/home/HowItWorksSection';
 import { FeatureSection } from '@/components/home/FeatureSection';
 import { SpotlightComparisonSection } from '@/components/home/SpotlightComparisonSection';
 import { ContentSection } from '@/components/home/ContentSection';
@@ -168,6 +169,13 @@ export default function Home() {
                     </form>
                   </CardContent>
                 </Card>
+
+                <p className="mt-3.5 text-xs sm:text-[13px] text-muted-foreground leading-relaxed text-center lg:text-left px-1">
+                  <span className="font-semibold text-foreground">Quick steps:</span> Click{' '}
+                  <span className="font-medium text-foreground">Create a New Room</span> &rarr;
+                  Editor opens &rarr; Share the Room ID or link &rarr; Others paste the ID or click
+                  your link to join &amp; share code live.
+                </p>
               </motion.div>
 
               <motion.div
@@ -208,6 +216,8 @@ export default function Home() {
       <LanguageMarquee />
 
       <MetricsStrip />
+
+      <HowItWorksSection />
 
       <FeatureSection />
 
