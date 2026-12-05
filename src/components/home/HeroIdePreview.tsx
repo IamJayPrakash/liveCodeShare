@@ -15,6 +15,22 @@ interface PreviewSnippet {
 
 const SNIPPETS: PreviewSnippet[] = [
   {
+    id: 'javascript',
+    label: 'JavaScript',
+    filename: 'room-events.js',
+    lines: [
+      'const room = { id: "a1b2c3d4", peers: 3 };',
+      '',
+      'function formatStatus({ id, peers }) {',
+      '  return `Room ${id} active (${peers} peers)`;',
+      '}',
+      '',
+      'console.log(formatStatus(room));',
+    ],
+    output: '> Room a1b2c3d4 active (3 peers)',
+    runtime: '29ms • Wandbox',
+  },
+  {
     id: 'typescript',
     label: 'TypeScript',
     filename: 'room-sync.ts',
@@ -52,6 +68,40 @@ const SNIPPETS: PreviewSnippet[] = [
     runtime: '38ms • Codapi',
   },
   {
+    id: 'c',
+    label: 'C',
+    filename: 'main.c',
+    lines: [
+      '#include <stdio.h>',
+      '',
+      'int main(void) {',
+      '    int languages = 15;',
+      '    printf("Synced %d languages in C\\n", languages);',
+      '    return 0;',
+      '}',
+    ],
+    output: '> Synced 15 languages in C',
+    runtime: '46ms • Codapi',
+  },
+  {
+    id: 'cpp',
+    label: 'C++',
+    filename: 'main.cpp',
+    lines: [
+      '#include <iostream>',
+      '#include <vector>',
+      '',
+      'int main() {',
+      '    std::vector<int> scores = {95, 88, 99};',
+      '    std::cout << "Connected to LiveCodeShare C++ ("',
+      '              << scores.size() << " runs)\\n";',
+      '    return 0;',
+      '}',
+    ],
+    output: '> Connected to LiveCodeShare C++ (3 runs)',
+    runtime: '54ms • Codapi',
+  },
+  {
     id: 'go',
     label: 'Go',
     filename: 'main.go',
@@ -61,11 +111,11 @@ const SNIPPETS: PreviewSnippet[] = [
       'import "fmt"',
       '',
       'func main() {',
-      '    langs := []string{"TS", "Python", "Go", "Rust"}',
+      '    langs := []string{"JS", "TS", "Py", "C", "C++"}',
       '    fmt.Printf("LiveCodeShare ready (%d+ runtimes)\\n", len(langs))',
       '}',
     ],
-    output: '> LiveCodeShare ready (4+ runtimes)',
+    output: '> LiveCodeShare ready (5+ runtimes)',
     runtime: '115ms • Codapi',
   },
   {
@@ -85,7 +135,7 @@ const SNIPPETS: PreviewSnippet[] = [
 ];
 
 export function HeroIdePreview() {
-  const [activeId, setActiveId] = useState<string>('typescript');
+  const [activeId, setActiveId] = useState<string>('javascript');
   const [hasRun, setHasRun] = useState<boolean>(true);
   const [copied, setCopied] = useState<boolean>(false);
 

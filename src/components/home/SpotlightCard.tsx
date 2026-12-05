@@ -57,7 +57,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
           }}
         />
       )}
-      <div className="relative z-10 h-full flex flex-col">{children}</div>
+      <div className="relative z-10 h-full flex flex-col justify-between gap-4 py-6">{children}</div>
     </div>
   );
 }
