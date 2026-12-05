@@ -1,88 +1,34 @@
-'use client';
-
-import React, { useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { useRouter } from 'next/navigation';
-import { v4 as uuidv4 } from 'uuid';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Code, Globe, Sparkles, Terminal, Users } from 'lucide-react';
+import React from 'react';
+import { Globe, Sparkles, Terminal, Users } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Footer } from '@/components/Footer';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { ScrollToTopButton } from '@/components/ScrollToTopButton';
+import { HeroRoomLauncher } from '@/components/home/HeroRoomLauncher';
 import { HeroIdePreview } from '@/components/home/HeroIdePreview';
 import { LanguageMarquee } from '@/components/home/LanguageMarquee';
 import { MetricsStrip } from '@/components/home/MetricsStrip';
-
-const HowItWorksSection = dynamic(() =>
-  import('@/components/home/HowItWorksSection').then((m) => m.HowItWorksSection),
-);
-const FeatureSection = dynamic(() =>
-  import('@/components/home/FeatureSection').then((m) => m.FeatureSection),
-);
-const SpotlightComparisonSection = dynamic(() =>
-  import('@/components/home/SpotlightComparisonSection').then((m) => m.SpotlightComparisonSection),
-);
-const ContentSection = dynamic(() =>
-  import('@/components/home/ContentSection').then((m) => m.ContentSection),
-);
-const BlogSection = dynamic(() =>
-  import('@/components/home/BlogSection').then((m) => m.BlogSection),
-);
-const AnimatedBackground = dynamic(() => import('@/components/AnimatedBackground'), {
-  ssr: false,
-});
-const FAQSection = dynamic(() =>
-  import('@/components/home/FAQSection').then((m) => m.FAQSection),
-);
-const CallToActionSection = dynamic(() =>
-  import('@/components/home/CallToActionSection').then((m) => m.CallToActionSection),
-);
+import { HowItWorksSection } from '@/components/home/HowItWorksSection';
+import { FeatureSection } from '@/components/home/FeatureSection';
+import { SpotlightComparisonSection } from '@/components/home/SpotlightComparisonSection';
+import { ContentSection } from '@/components/home/ContentSection';
+import { BlogSection } from '@/components/home/BlogSection';
+import { LazyAnimatedShowcase } from '@/components/home/LazyAnimatedShowcase';
+import { FAQSection } from '@/components/home/FAQSection';
+import { CallToActionSection } from '@/components/home/CallToActionSection';
 
 export default function Home() {
-  const [roomInput, setRoomInput] = useState('');
-  const router = useRouter();
-  const heroRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const gridY = useTransform(scrollYProgress, [0, 1], ['0%', '24%']);
-  const previewY = useTransform(scrollYProgress, [0, 1], [0, -36]);
-  const previewScale = useTransform(scrollYProgress, [0, 1], [1, 0.97]);
-
-  const createNewRoom = () => {
-    const roomId = uuidv4().substring(0, 8);
-    router.push(`/room/${roomId}`);
-  };
-
-  const joinRoom = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (roomInput.trim()) {
-      router.push(`/room/${roomInput.trim()}`);
-    }
-  };
-
   return (
     <AppLayout>
       <ScrollProgress />
       <ScrollToTopButton />
       <Header userCount={0} />
 
-      <section
-        ref={heroRef}
-        className="relative overflow-hidden bg-background border-b border-border"
-      >
-        {/* Parallax architectural grid backdrop */}
-        <motion.div
+      <section className="relative overflow-hidden bg-background border-b border-border">
+        {/* Architectural grid backdrop */}
+        <div
           aria-hidden="true"
-          style={{ y: gridY }}
           className="pointer-events-none absolute inset-0 bg-grid-pattern opacity-60 dark:opacity-35"
         />
         <div
@@ -116,67 +62,7 @@ export default function Home() {
               </div>
 
               <div className="w-full max-w-[460px] mx-auto lg:mx-0">
-                <Card className="bg-card text-card-foreground border border-border shadow-xl rounded-2xl">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-lg font-bold text-foreground">
-                      Start Collaborating
-                    </CardTitle>
-                    <CardDescription className="text-muted-foreground">
-                      Create an instant room or join an existing session by ID
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4 pt-2">
-                    <Button
-                      className="w-full gap-2 py-6 text-base font-semibold shadow-sm"
-                      onClick={createNewRoom}
-                      size="lg"
-                      aria-label="Create a new collaboration room"
-                      data-agent-action="create-room"
-                    >
-                      <Code size={18} aria-hidden="true" />
-                      Create a New Room
-                      <ArrowRight size={16} className="ml-auto" aria-hidden="true" />
-                    </Button>
-
-                    <div
-                      className="relative flex items-center py-1"
-                      role="separator"
-                      aria-hidden="true"
-                    >
-                      <div className="flex-grow border-t border-border" />
-                      <span className="flex-shrink mx-3 text-muted-foreground text-[11px] font-semibold uppercase tracking-widest">
-                        or join room
-                      </span>
-                      <div className="flex-grow border-t border-border" />
-                    </div>
-
-                    <form onSubmit={joinRoom} className="flex w-full items-center gap-2">
-                      <label htmlFor="room-id-input" className="sr-only">
-                        Room ID
-                      </label>
-                      <Input
-                        id="room-id-input"
-                        type="text"
-                        placeholder="Enter room ID (e.g. a1b2c3d4)"
-                        value={roomInput}
-                        onChange={(e) => setRoomInput(e.target.value)}
-                        className="flex-1 bg-background border-border text-foreground placeholder:text-muted-foreground"
-                        aria-label="Enter room ID to join"
-                        aria-required="true"
-                      />
-                      <Button
-                        type="submit"
-                        variant="secondary"
-                        className="h-10 px-5 font-semibold border border-border"
-                        disabled={!roomInput.trim()}
-                        aria-label="Join room"
-                        data-agent-action="join-room"
-                      >
-                        Join
-                      </Button>
-                    </form>
-                  </CardContent>
-                </Card>
+                <HeroRoomLauncher />
 
                 <p className="mt-3.5 text-xs sm:text-[13px] text-muted-foreground leading-relaxed text-center lg:text-left px-1">
                   <span className="font-semibold text-foreground">Quick steps:</span> Click{' '}
@@ -202,13 +88,10 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Column: Interactive Live IDE Preview with Scroll Parallax */}
-            <motion.div
-              style={{ y: previewY, scale: previewScale }}
-              className="lg:col-span-6"
-            >
+            {/* Right Column: Interactive Live IDE Preview */}
+            <div className="lg:col-span-6">
               <HeroIdePreview />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -227,13 +110,7 @@ export default function Home() {
 
       <BlogSection />
 
-      <AnimatedBackground title="LiveCodeShare" subtitle="Built for speed">
-        <div className="py-4">
-          <p className="text-center text-base sm:text-lg text-zinc-300 max-w-2xl mx-auto">
-            Distraction-free collaborative coding in crisp monochrome clarity.
-          </p>
-        </div>
-      </AnimatedBackground>
+      <LazyAnimatedShowcase />
 
       <FAQSection />
       <CallToActionSection />

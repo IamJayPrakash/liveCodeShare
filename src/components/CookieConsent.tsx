@@ -31,11 +31,15 @@ export function CookieConsent() {
           <p>
             We use cookies to improve your experience and remember theme preferences. By continuing
             to use this site, you agree to our{' '}
-            <Link href="/privacy-policy" className="font-medium text-primary hover:underline">
+            <Link
+              href="/privacy-policy"
+              prefetch={false}
+              className="font-medium text-primary hover:underline"
+            >
               Privacy Policy
             </Link>{' '}
             and{' '}
-            <Link href="/terms" className="font-medium text-primary hover:underline">
+            <Link href="/terms" prefetch={false} className="font-medium text-primary hover:underline">
               Terms of Service
             </Link>
             .

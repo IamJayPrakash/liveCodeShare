@@ -1,36 +1,42 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 
+const ALLOWED_PATHS = ['/', '/about', '/privacy-policy', '/terms', '/help', '/faq'];
+
 export function AdSense() {
-    const pathname = usePathname();
-    // List of page paths that are safe for ads (high value content)
-    const allowedPaths = [
-        '/',
-        '/about',
-        '/privacy-policy',
-        '/terms',
-        '/help',
-        '/faq',
-    ];
+  const pathname = usePathname();
+  const [engaged, setEngaged] = useState(false);
 
-    // Check if the current pathname exactly matches one of the allowed paths
-    // We do NOT use startsWith because /room/123 is bad, but we want to be strict.
-    // However, if we have dynamic sub-pages (e.g. /blog/post-1) we might need it.
-    // For now, these are the only pages.
-    const isAllowed = pathname ? allowedPaths.includes(pathname) : false;
+  const isAllowed = pathname ? ALLOWED_PATHS.includes(pathname) : false;
 
-    if (!isAllowed) {
-        return null;
-    }
+  useEffect(() => {
+    if (!isAllowed || engaged) return;
 
-    return (
-        <Script
-            async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9129390699994968"
-            crossOrigin="anonymous"
-            strategy="lazyOnload"
-        />
-    );
+    const activate = () => setEngaged(true);
+    window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('keydown', activate, { once: true, passive: true });
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+
+    return () => {
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('keydown', activate);
+      window.removeEventListener('scroll', activate);
+    };
+  }, [isAllowed, engaged]);
+
+  if (!isAllowed || !engaged) {
+    return null;
+  }
+
+  return (
+    <Script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9129390699994968"
+      crossOrigin="anonymous"
+      strategy="lazyOnload"
+    />
+  );
 }

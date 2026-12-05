@@ -1,10 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, Calendar, Clock, User, ChevronLeft } from 'lucide-react';
-import useEmblaCarousel from 'embla-carousel-react';
-import { blogPosts, BlogPost } from '@/data/blogPosts';
+import { blogSummaries, BlogSummary } from '@/data/blogSummaries';
 import { Button } from '@/components/ui/button';
 
 /**
@@ -22,29 +20,15 @@ function sanitizeBlogHtml(html: string): string {
 export function BlogSection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const selectedPost = blogPosts.find((p) => p.id === selectedId);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const selectedPost = blogSummaries.find((p) => p.id === selectedId);
 
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
-
-  useEffect(() => {
-    if (!emblaApi) return;
-
-    const interval = setInterval(() => {
-      if (!selectedId) {
-        emblaApi.scrollNext();
-      }
-    }, 5000);
-
-    return () => clearInterval(interval);
-  }, [emblaApi, selectedId]);
-
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
-
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
+  const scrollByCard = useCallback((direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(300, Math.round(el.clientWidth * 0.75));
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  }, []);
 
   const handleClose = useCallback(() => {
     setSelectedId(null);
@@ -52,35 +36,24 @@ export function BlogSection() {
   }, []);
 
   return (
-    <section className="py-20 bg-muted/40 relative overflow-hidden">
+    <section className="cv-auto py-20 bg-muted/40 relative overflow-hidden">
       <div className="container px-4 mx-auto relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
           <div className="space-y-3 max-w-2xl">
-            <motion.h2
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold tracking-tight text-foreground"
-            >
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
               Connect. Learn. <span className="text-muted-foreground">Evolve.</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.1 }}
-              viewport={{ once: true }}
-              className="text-lg text-muted-foreground"
-            >
+            </h2>
+            <p className="text-lg text-muted-foreground">
               Explore our curated library of JavaScript interview questions, modern hooks
               cheatsheets, and coding trends.
-            </motion.p>
+            </p>
           </div>
 
           <div className="flex gap-2">
             <Button
               variant="outline"
               size="icon"
-              onClick={scrollPrev}
+              onClick={() => scrollByCard(-1)}
               className="rounded-full bg-card border-border"
               aria-label="Previous article"
             >
@@ -89,7 +62,7 @@ export function BlogSection() {
             <Button
               variant="outline"
               size="icon"
-              onClick={scrollNext}
+              onClick={() => scrollByCard(1)}
               className="rounded-full bg-card border-border"
               aria-label="Next article"
             >
@@ -98,63 +71,45 @@ export function BlogSection() {
           </div>
         </div>
 
-        <div className="overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
-          <div className="flex -ml-6 py-4">
-            {blogPosts.map((post, index) => (
-              <div
-                className="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.33%] pl-6 min-w-0"
-                key={post.id}
-              >
-                <BlogCard
-                  post={post}
-                  index={index}
-                  onOpen={(trigger) => {
-                    lastTriggerRef.current = trigger;
-                    setSelectedId(post.id);
-                  }}
-                />
-              </div>
-            ))}
-          </div>
+        <div
+          ref={trackRef}
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth py-4 pb-6"
+        >
+          {blogSummaries.map((post) => (
+            <div className="w-[88%] sm:w-[48%] lg:w-[32%] shrink-0 snap-start" key={post.id}>
+              <BlogCard
+                post={post}
+                onOpen={(trigger) => {
+                  lastTriggerRef.current = trigger;
+                  setSelectedId(post.id);
+                }}
+              />
+            </div>
+          ))}
         </div>
       </div>
 
-      <AnimatePresence>
-        {selectedId && selectedPost && <BlogModal post={selectedPost} onClose={handleClose} />}
-      </AnimatePresence>
+      {selectedId && selectedPost && <BlogModal post={selectedPost} onClose={handleClose} />}
     </section>
   );
 }
 
 function BlogCard({
   post,
-  index,
   onOpen,
 }: {
-  post: BlogPost;
-  index: number;
+  post: BlogSummary;
   onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   return (
-    <motion.article
-      layoutId={`card-${post.id}`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -6, transition: { duration: 0.2 } }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="h-full"
-    >
+    <article className="h-full">
       <button
         type="button"
         onClick={(e) => onOpen(e.currentTarget)}
         aria-label={`Read article: ${post.title}`}
-        className="group w-full text-left cursor-pointer rounded-2xl bg-card text-card-foreground border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-300 flex flex-col h-full"
+        className="group w-full text-left cursor-pointer rounded-2xl bg-card text-card-foreground border border-border overflow-hidden shadow-sm hover:-translate-y-1 hover:shadow-xl hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-300 flex flex-col h-full"
       >
-        <motion.div
-          layoutId={`image-${post.id}`}
-          className={`h-44 w-full ${post.image} relative p-5 flex flex-col justify-between`}
-        >
+        <div className={`h-44 w-full ${post.image} relative p-5 flex flex-col justify-between`}>
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/35" />
           <div className="relative z-10 flex justify-between items-start">
             <span className="px-3 py-1 text-xs font-semibold bg-black/80 text-white rounded-full border border-white/20">
@@ -164,15 +119,12 @@ function BlogCard({
           <div className="relative z-10 text-white text-sm font-medium flex items-center gap-2">
             <Calendar size={14} aria-hidden="true" /> {post.date}
           </div>
-        </motion.div>
+        </div>
 
         <div className="p-6 flex flex-col flex-1 bg-card w-full">
-          <motion.h3
-            layoutId={`title-${post.id}`}
-            className="text-xl font-bold mb-2.5 text-foreground group-hover:underline line-clamp-2"
-          >
+          <h3 className="text-xl font-bold mb-2.5 text-foreground group-hover:underline line-clamp-2">
             {post.title}
-          </motion.h3>
+          </h3>
           <p className="text-muted-foreground text-sm line-clamp-3 mb-4 flex-1 leading-relaxed">
             {post.excerpt}
           </p>
@@ -186,12 +138,25 @@ function BlogCard({
           </div>
         </div>
       </button>
-    </motion.article>
+    </article>
   );
 }
 
-function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
+function BlogModal({ post, onClose }: { post: BlogSummary; onClose: () => void }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [content, setContent] = useState<string>('');
+
+  useEffect(() => {
+    let cancelled = false;
+    import('@/data/blogPosts').then((mod) => {
+      if (cancelled) return;
+      const found = mod.blogPosts.find((p) => p.id === post.id);
+      setContent(found?.content || '');
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [post.id]);
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -216,18 +181,12 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
       aria-labelledby="blog-modal-title"
       className="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-6"
     >
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
+      <div
         onClick={onClose}
-        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm animate-in fade-in"
       />
 
-      <motion.div
-        layoutId={`card-${post.id}`}
-        className="w-full max-w-4xl h-[85vh] bg-card text-card-foreground rounded-2xl shadow-2xl overflow-hidden relative z-50 flex flex-col border border-border"
-      >
+      <div className="w-full max-w-4xl h-[85vh] bg-card text-card-foreground rounded-2xl shadow-2xl overflow-hidden relative z-50 flex flex-col border border-border animate-in fade-in zoom-in-95">
         <div className="h-12 bg-muted border-b border-border flex items-center px-4 justify-between shrink-0 z-40">
           <div className="flex items-center gap-2" aria-hidden="true">
             <span className="w-3 h-3 rounded-full bg-zinc-500" />
@@ -249,20 +208,18 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
         </div>
 
         <div className="flex-1 overflow-y-auto bg-card">
-          <motion.div
-            layoutId={`image-${post.id}`}
+          <div
             className={`min-h-[240px] ${post.image} w-full relative p-6 md:p-8 flex flex-col justify-end`}
           >
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25" />
 
             <div className="relative z-10 w-full max-w-3xl mx-auto">
-              <motion.h2
+              <h2
                 id="blog-modal-title"
-                layoutId={`title-${post.id}`}
                 className="text-2xl md:text-4xl font-bold mb-5 text-white drop-shadow-sm"
               >
                 {post.title}
-              </motion.h2>
+              </h2>
 
               <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
                 <span className="px-3 py-1 bg-zinc-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
@@ -276,18 +233,22 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           <div className="p-6 md:p-12 max-w-3xl mx-auto">
-            <div
-              className="prose dark:prose-invert prose-lg max-w-none
-              prose-headings:font-bold prose-headings:text-foreground prose-h3:text-2xl prose-h3:mt-8
-              prose-p:text-muted-foreground prose-p:leading-8
-              prose-a:text-foreground prose-a:underline
-              prose-code:bg-muted prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
-              prose-pre:bg-muted prose-pre:border prose-pre:border-border"
-              dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content) }}
-            />
+            {content ? (
+              <div
+                className="prose dark:prose-invert prose-lg max-w-none
+                prose-headings:font-bold prose-headings:text-foreground prose-h3:text-2xl prose-h3:mt-8
+                prose-p:text-muted-foreground prose-p:leading-8
+                prose-a:text-foreground prose-a:underline
+                prose-code:bg-muted prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
+                prose-pre:bg-muted prose-pre:border prose-pre:border-border"
+                dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(content) }}
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground py-8 text-center">Loading article...</p>
+            )}
 
             <div className="my-12 p-8 border border-border rounded-2xl bg-muted/50 shadow-sm text-center">
               <p className="text-muted-foreground mb-2 font-medium">
@@ -303,7 +264,7 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

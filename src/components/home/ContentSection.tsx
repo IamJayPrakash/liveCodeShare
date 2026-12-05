@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import React, { useState } from 'react';
 import { CheckCircle2, ArrowRight, Terminal, Users, GraduationCap, Code } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@/components/ui/button';
+import { Reveal } from '@/components/home/Reveal';
 
 interface WorkflowItem {
   id: 'interviews' | 'pairing' | 'teaching';
@@ -69,15 +69,6 @@ const WORKFLOWS: WorkflowItem[] = [
 export function ContentSection() {
   const [activeTab, setActiveTab] = useState<WorkflowItem['id']>('interviews');
   const router = useRouter();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-
-  const leftY = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const rightY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
 
   const current = WORKFLOWS.find((w) => w.id === activeTab) ?? WORKFLOWS[0];
 
@@ -87,19 +78,9 @@ export function ContentSection() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      className="py-20 md:py-28 bg-background border-b border-border overflow-hidden"
-    >
+    <section className="cv-auto py-20 md:py-28 bg-background border-b border-border overflow-hidden">
       <div className="container px-4 md:px-6 mx-auto max-w-6xl space-y-14">
-        {/* Header + Made-in-Webflow Sliding Pill Tabs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center space-y-6 max-w-3xl mx-auto"
-        >
+        <Reveal className="text-center space-y-6 max-w-3xl mx-auto">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Built for Modern Teams
@@ -125,122 +106,90 @@ export function ContentSection() {
                   aria-controls="workflow-tabpanel"
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                  className={`relative inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isSelected
-                      ? 'text-primary-foreground'
+                      ? 'bg-primary text-primary-foreground shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="workflow-tab-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-primary shadow-xs"
-                    />
-                  )}
-                  <span className="relative z-10 inline-flex items-center gap-2">
-                    {tab.icon}
-                    {tab.label}
-                  </span>
+                  {tab.icon}
+                  <span>{tab.label}</span>
                 </button>
               );
             })}
           </div>
-        </motion.div>
+        </Reveal>
 
-        {/* Scroll-Parallax Split Showcase Panel */}
         <div
           id="workflow-tabpanel"
           role="tabpanel"
           aria-labelledby={`workflow-tab-${activeTab}`}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
         >
-          <motion.div style={{ y: leftY }} className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <div className="rounded-2xl bg-card text-card-foreground border border-border p-5 sm:p-7 md:p-10 shadow-sm">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.22 }}
-                  className="space-y-6"
-                >
-                  <div className="space-y-3">
-                    <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-                      {current.title}
-                    </h3>
-                    <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                      {current.description}
-                    </p>
-                  </div>
+              <div key={current.id} className="space-y-6 animate-in fade-in">
+                <div className="space-y-3">
+                  <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
+                    {current.title}
+                  </h3>
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                    {current.description}
+                  </p>
+                </div>
 
-                  <ul className="space-y-3">
-                    {current.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-3 text-foreground">
-                        <CheckCircle2
-                          className="h-5 w-5 text-foreground shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span className="text-sm md:text-base">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <ul className="space-y-3">
+                  {current.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-foreground">
+                      <CheckCircle2
+                        className="h-5 w-5 text-foreground shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <span className="text-sm md:text-base">{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                  <div className="pt-2">
-                    <Button
-                      onClick={launchWorkflowRoom}
-                      size="lg"
-                      className="w-full sm:w-auto gap-2 font-semibold"
-                    >
-                      <Code size={16} aria-hidden="true" />
-                      Launch {current.label} Room
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
+                <div className="pt-2">
+                  <Button
+                    onClick={launchWorkflowRoom}
+                    size="lg"
+                    className="w-full sm:w-auto gap-2 font-semibold"
+                  >
+                    <Code size={16} aria-hidden="true" />
+                    Launch {current.label} Room
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div style={{ y: rightY }} className="lg:col-span-5 space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl bg-card text-card-foreground border border-border p-6 shadow-md space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   Session Blueprint
                 </span>
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
               </div>
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="space-y-4"
-                >
-                  <div className="rounded-xl bg-zinc-950 text-zinc-100 border border-zinc-800 p-4 font-mono text-xs leading-relaxed">
-                    <div className="text-zinc-400 mb-1">$ livecodeshare init</div>
-                    <div className="text-white">{current.sampleCommand}</div>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {current.sampleNote}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
+              <div key={current.id} className="space-y-4 animate-in fade-in">
+                <div className="rounded-xl bg-zinc-950 text-zinc-100 border border-zinc-800 p-4 font-mono text-xs leading-relaxed">
+                  <div className="text-zinc-400 mb-1">$ livecodeshare init</div>
+                  <div className="text-white">{current.sampleCommand}</div>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed">{current.sampleNote}</p>
+              </div>
             </div>
 
             <div className="rounded-2xl bg-muted border border-border p-6 space-y-2">
-              <h4 className="text-sm font-bold text-foreground">
-                Why &ldquo;No-Setup&rdquo; Matters
-              </h4>
+              <h4 className="text-sm font-bold text-foreground">Why &ldquo;No-Setup&rdquo; Matters</h4>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 Standardize execution in the browser so every collaborator runs the exact same
                 runtime without installing toolchains locally.
               </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

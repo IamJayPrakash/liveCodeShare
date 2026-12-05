@@ -1,13 +1,5 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
+import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
@@ -44,46 +36,35 @@ const faqs = [
 
 export function FAQSection() {
   return (
-    <section className="py-16 md:py-24 bg-muted/40 border-b border-border/60">
+    <section className="cv-auto py-16 md:py-24 bg-muted/40 border-b border-border/60">
       <div className="container px-4 md:px-6 mx-auto max-w-4xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl mb-4">
             Frequently Asked Questions
           </h2>
           <p className="text-lg text-muted-foreground">
             Everything you need to know about LiveCodeShare.
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <Accordion type="single" collapsible className="w-full space-y-3">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={faq.question}
-                value={`item-${index}`}
-                className="bg-card text-card-foreground border border-border rounded-xl px-6 shadow-xs"
-              >
-                <AccordionTrigger className="text-left text-base sm:text-lg font-semibold text-foreground py-5 hover:no-underline">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground text-base leading-relaxed pb-5">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </motion.div>
+        <div className="w-full space-y-3">
+          {faqs.map((faq) => (
+            <details
+              key={faq.question}
+              className="group bg-card text-card-foreground border border-border rounded-xl px-6 shadow-xs"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base sm:text-lg font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <ChevronDown
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <p className="text-muted-foreground text-base leading-relaxed pb-5">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -11,7 +11,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t border-border bg-card text-card-foreground pt-12 pb-8 relative">
+    <footer className="cv-auto w-full border-t border-border bg-card text-card-foreground pt-12 pb-8 relative">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-foreground/30 to-transparent" />
 
       <div className="container mx-auto px-4 md:px-8 lg:px-12 py-8">

@@ -2,8 +2,9 @@
  * @jest-environment node
  */
 import { NextRequest } from 'next/server';
-import { POST, resetExecuteRateLimitForTests } from '@/app/api/execute/route';
+import { POST } from '@/app/api/execute/route';
 import { executeCode } from '@/lib/codeExecution';
+import { resetExecuteRateLimitForTests } from '@/lib/executeRateLimit';
 
 jest.mock('@/lib/codeExecution', () => ({
   ...jest.requireActual('@/lib/codeExecution'),

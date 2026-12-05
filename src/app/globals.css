@@ -265,16 +265,24 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 32s linear infinite;
+  will-change: transform;
+  contain: layout style;
+  animation: marquee 32s linear 1.5s infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-.marquee-mask {
+  .marquee-mask {
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.cv-auto {
+  content-visibility: auto;
+  contain: layout style;
+  contain-intrinsic-size: auto 520px;
 }
 
 @media (prefers-reduced-motion: reduce) {

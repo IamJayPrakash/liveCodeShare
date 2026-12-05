@@ -128,7 +128,7 @@ export const defaultMetadata: Metadata = {
       },
     ],
   },
-  manifest: `${siteUrl}/site.webmanifest`,
+  manifest: '/site.webmanifest',
 
   category: 'Developer Tools',
   applicationName: 'LiveCodeShare',

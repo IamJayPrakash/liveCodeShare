@@ -1,5 +1,3 @@
-'use client';
-
 import React from 'react';
 
 const LANGUAGES = [
@@ -33,12 +31,12 @@ export function LanguageMarquee() {
           Compile &amp; Run 15 Languages Instantly in Browser
         </p>
       </div>
-      <div className="marquee-mask overflow-hidden">
+      <div className="overflow-hidden">
         <div className="animate-marquee gap-3 py-1">
           {items.map((lang, idx) => (
             <div
               key={`${lang.name}-${idx}`}
-              className="inline-flex items-center gap-2.5 rounded-full bg-card text-card-foreground border border-border px-4 py-2 text-sm font-medium shadow-2xs shrink-0 hover:border-foreground/40 transition-colors"
+              className="inline-flex items-center gap-2.5 rounded-full bg-card text-card-foreground border border-border px-4 py-2 text-sm font-medium shrink-0 hover:border-foreground/40 transition-colors"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-foreground" aria-hidden="true" />
               <span>{lang.name}</span>

@@ -1,52 +1,41 @@
-'use client';
-
 import React from 'react';
-import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { FileX, Home } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/button';
 import { AppLayout } from '@/components/layout/AppLayout';
-import AnimatedBackground from '@/components/AnimatedBackground';
 
 export default function NotFound() {
-  const router = useRouter();
-
   return (
     <AppLayout>
-      <AnimatedBackground title="404!" subtitle="LiveCodeShare" headingLevel="h1">
-      <div className="container flex flex-col items-center justify-center flex-1 py-12 md:py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center space-y-8 max-w-lg"
-        >
-          <div className="relative mx-auto w-24 h-24 mb-6">
-            <motion.div
-              initial={{ rotate: 0 }}
-              animate={{ rotate: [0, -5, 5, 0] }}
-              transition={{ duration: 6, repeat: Infinity }}
-            >
-              <FileX size={96} className="text-destructive" />
-            </motion.div>
+      <div className="container flex flex-col items-center justify-center flex-1 py-16 md:py-24 px-4">
+        <div className="text-center space-y-6 max-w-lg rounded-3xl border border-border bg-card text-card-foreground p-8 md:p-12 shadow-xl">
+          <div className="mx-auto w-20 h-20 rounded-2xl border border-border bg-secondary flex items-center justify-center">
+            <FileX size={42} className="text-foreground" aria-hidden="true" />
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-4xl font-bold tracking-tight text-white">404 - Room Not Found</h2>
-            <p className="text-zinc-300">
-              The coding room you&apos;re looking for doesn&apos;t exist or may have expired.
+          <div className="space-y-2.5">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              404 • Not Found
+            </p>
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              Room Not Found
+            </h1>
+            <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              The coding room you&apos;re looking for doesn&apos;t exist or may have expired after
+              inactivity.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-            <Button onClick={() => router.push('/')} className="gap-2" size="lg">
-              <Home size={16} />
-              Return Home
+          <div className="flex justify-center pt-2">
+            <Button asChild size="lg" className="gap-2">
+              <Link href="/">
+                <Home size={16} aria-hidden="true" />
+                Return Home
+              </Link>
             </Button>
           </div>
-        </motion.div>
+        </div>
       </div>
- </AnimatedBackground>
     </AppLayout>
   );
 }

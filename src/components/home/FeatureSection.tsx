@@ -1,7 +1,4 @@
-'use client';
-
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Zap, Shield, Globe, Monitor, Code2, Terminal, Link2, Timer, Sparkles } from 'lucide-react';
 import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { SpotlightCard } from '@/components/home/SpotlightCard';
@@ -11,16 +8,10 @@ export function FeatureSection() {
     <section
       id="features"
       aria-labelledby="features-heading"
-      className="py-20 md:py-28 bg-muted/40 border-b border-border"
+      className="cv-auto py-20 md:py-28 bg-muted/40 border-b border-border"
     >
       <div className="container px-4 md:px-6 mx-auto max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-14 space-y-3"
-        >
+        <div className="text-center mb-14 space-y-3">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Architecture &amp; Ergonomics
           </p>
@@ -34,18 +25,12 @@ export function FeatureSection() {
             High-contrast monochrome surfaces, real-time WebSocket sync, and instant multi-language
             execution.
           </p>
-        </motion.div>
+        </div>
 
         {/* Asymmetric Bento Grid with Uniform Padding, Borders & Pointer Spotlight */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
           {/* Card 1: Large Sync Bento (4 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-4"
-          >
+          <div className="md:col-span-4">
             <SpotlightCard>
               <CardHeader className="px-6 pb-0">
                 <div className="flex items-center justify-between gap-2">
@@ -90,16 +75,10 @@ export function FeatureSection() {
                 </div>
               </CardContent>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
           {/* Card 2: Execution Bento (2 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-2"
-          >
+          <div className="md:col-span-2">
             <SpotlightCard>
               <CardHeader className="px-6 pb-0">
                 <div className="p-2.5 w-fit rounded-xl bg-secondary border border-border">
@@ -126,16 +105,10 @@ export function FeatureSection() {
                 </div>
               </CardContent>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
           {/* Card 3: Monaco Bento (2 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-2"
-          >
+          <div className="md:col-span-2">
             <SpotlightCard>
               <CardHeader className="px-6 pb-0">
                 <div className="p-2.5 w-fit rounded-xl bg-secondary border border-border">
@@ -160,16 +133,10 @@ export function FeatureSection() {
                 </div>
               </CardContent>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
           {/* Card 4: Ephemeral Security Bento (2 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-2"
-          >
+          <div className="md:col-span-2">
             <SpotlightCard>
               <CardHeader className="px-6 pb-0">
                 <div className="p-2.5 w-fit rounded-xl bg-secondary border border-border">
@@ -190,16 +157,10 @@ export function FeatureSection() {
                 </div>
               </CardContent>
             </SpotlightCard>
-          </motion.div>
+          </div>
 
           {/* Card 5: Browser Based Bento (2 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="md:col-span-2"
-          >
+          <div className="md:col-span-2">
             <SpotlightCard>
               <CardHeader className="px-6 pb-0">
                 <div className="p-2.5 w-fit rounded-xl bg-secondary border border-border">
@@ -220,7 +181,7 @@ export function FeatureSection() {
                 </div>
               </CardContent>
             </SpotlightCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 interface SpotlightCardProps {
@@ -16,7 +15,6 @@ interface SpotlightCardProps {
  */
 export function SpotlightCard({ children, className }: SpotlightCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const [coords, setCoords] = useState<{ x: number; y: number; visible: boolean }>({
     x: 0,
     y: 0,
@@ -24,7 +22,13 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
   });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion || !containerRef.current) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    if (!containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     setCoords({
       x: e.clientX - rect.left,
@@ -47,16 +51,14 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
         className,
       )}
     >
-      {!prefersReducedMotion && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
-          style={{
-            opacity: coords.visible ? 1 : 0,
-            background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(161, 161, 170, 0.14), transparent 45%)`,
-          }}
-        />
-      )}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-px rounded-2xl transition-opacity duration-300"
+        style={{
+          opacity: coords.visible ? 1 : 0,
+          background: `radial-gradient(420px circle at ${coords.x}px ${coords.y}px, rgba(161, 161, 170, 0.14), transparent 45%)`,
+        }}
+      />
       <div className="relative z-10 h-full flex flex-col justify-between gap-4 py-6">{children}</div>
     </div>
   );

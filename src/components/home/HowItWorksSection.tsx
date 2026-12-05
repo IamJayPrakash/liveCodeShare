@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import {
   Play,
   Pause,
@@ -58,20 +57,30 @@ const WALKTHROUGH_STEPS: WalkthroughStep[] = [
 export function HowItWorksSection() {
   const [activeStep, setActiveStep] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [inView, setInView] = useState<boolean>(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef, { amount: 0.25 });
-  const prefersReducedMotion = useReducedMotion();
   const router = useRouter();
 
-  const shouldAutoPlay = isPlaying && inView && !prefersReducedMotion;
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.2 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!shouldAutoPlay) return;
+    if (!isPlaying || !inView) return;
     const interval = window.setInterval(() => {
       setActiveStep((prev) => (prev + 1) % WALKTHROUGH_STEPS.length);
     }, 3200);
     return () => window.clearInterval(interval);
-  }, [shouldAutoPlay]);
+  }, [isPlaying, inView]);
 
   const handleRestart = () => {
     setActiveStep(0);
@@ -88,7 +97,7 @@ export function HowItWorksSection() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="py-20 md:py-28 bg-background border-b border-border"
+      className="cv-auto py-20 md:py-28 bg-background border-b border-border"
     >
       <div className="container px-4 md:px-6 mx-auto max-w-6xl">
         {/* Section Header */}
@@ -127,7 +136,7 @@ export function HowItWorksSection() {
               {WALKTHROUGH_STEPS.map((step) => {
                 const isSelected = activeStep === step.id;
                 return (
-                    <button
+                  <button
                     key={step.id}
                     id={`walkthrough-tab-${step.id}`}
                     type="button"
@@ -182,7 +191,10 @@ export function HowItWorksSection() {
               {/* Player Window Header */}
               <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-zinc-900/90 border-b border-zinc-800">
                 <div className="flex items-center gap-2.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse" aria-hidden="true" />
+                  <span
+                    className="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse"
+                    aria-hidden="true"
+                  />
                   <span className="font-mono text-xs text-zinc-300">
                     interactive-walkthrough.mp4
                   </span>
@@ -192,7 +204,9 @@ export function HowItWorksSection() {
                   <button
                     type="button"
                     onClick={() => setIsPlaying((prev) => !prev)}
-                    aria-label={isPlaying ? 'Pause walkthrough animation' : 'Play walkthrough animation'}
+                    aria-label={
+                      isPlaying ? 'Pause walkthrough animation' : 'Play walkthrough animation'
+                    }
                     className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-800 hover:bg-zinc-700 px-2.5 py-1 text-xs font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     {isPlaying ? (
@@ -226,155 +240,129 @@ export function HowItWorksSection() {
                 aria-labelledby={`walkthrough-tab-${activeStep}`}
                 className="p-4 sm:p-6 md:p-8 min-h-[320px] sm:min-h-[380px] flex flex-col justify-between bg-grid-pattern"
               >
-                <AnimatePresence mode="wait">
-                  {activeStep === 0 && (
-                    <motion.div
-                      key="step-0"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                      className="my-auto flex flex-col items-center text-center space-y-6"
-                    >
-                      <div className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
-                        Step 1 of 4 • Instant Session Creation
-                      </div>
-                      <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-xl space-y-4">
-                        <p className="text-sm font-semibold text-white">Start Collaborating</p>
-                        <div className="relative">
-                          <div className="w-full rounded-xl bg-white text-zinc-950 py-3 px-4 font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
-                            <Plus size={16} aria-hidden="true" />
-                            <span>Create a New Room</span>
-                          </div>
-                          <motion.div
-                            aria-hidden="true"
-                            animate={prefersReducedMotion ? undefined : { x: [18, 0], y: [14, 0] }}
-                            transition={{ duration: 0.9, repeat: Infinity, repeatType: 'reverse' }}
-                            className="absolute -bottom-3 right-6 rounded-full bg-red-500 text-white p-1.5 shadow-lg border border-white/40"
-                          >
-                            <MousePointerClick size={14} />
-                          </motion.div>
+                {activeStep === 0 && (
+                  <div
+                    key="step-0"
+                    className="my-auto flex flex-col items-center text-center space-y-6 animate-in fade-in"
+                  >
+                    <div className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
+                      Step 1 of 4 • Instant Session Creation
+                    </div>
+                    <div className="w-full max-w-sm rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-xl space-y-4">
+                      <p className="text-sm font-semibold text-white">Start Collaborating</p>
+                      <div className="relative">
+                        <div className="w-full rounded-xl bg-white text-zinc-950 py-3 px-4 font-semibold text-sm flex items-center justify-center gap-2 shadow-md">
+                          <Plus size={16} aria-hidden="true" />
+                          <span>Create a New Room</span>
                         </div>
-                        <p className="text-xs text-zinc-400 font-mono">
-                          Generating unique room token #8f4c2a19...
-                        </p>
+                        <div
+                          aria-hidden="true"
+                          className="absolute -bottom-3 right-6 rounded-full bg-red-500 text-white p-1.5 shadow-lg border border-white/40 animate-bounce"
+                        >
+                          <MousePointerClick size={14} />
+                        </div>
                       </div>
-                    </motion.div>
-                  )}
+                      <p className="text-xs text-zinc-400 font-mono">
+                        Generating unique room token #8f4c2a19...
+                      </p>
+                    </div>
+                  </div>
+                )}
 
-                  {activeStep === 1 && (
-                    <motion.div
-                      key="step-1"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                      className="my-auto space-y-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
-                          Step 2 of 4 • Monaco Editor Opens
+                {activeStep === 1 && (
+                  <div key="step-1" className="my-auto space-y-4 animate-in fade-in">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
+                        Step 2 of 4 • Monaco Editor Opens
+                      </span>
+                      <span className="font-mono text-xs text-emerald-400">Connected</span>
+                    </div>
+                    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-2 shadow-xl overflow-x-auto">
+                      <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2.5 text-zinc-400">
+                        <span className="inline-flex items-center gap-2 text-zinc-200 truncate min-w-0">
+                          <Code2 size={14} className="shrink-0" aria-hidden="true" />
+                          <span className="truncate">room-8f4c2a19.js</span>
                         </span>
-                        <span className="font-mono text-xs text-emerald-400">Connected</span>
-                      </div>
-                      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-2 shadow-xl overflow-x-auto">
-                        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2.5 text-zinc-400">
-                          <span className="inline-flex items-center gap-2 text-zinc-200 truncate min-w-0">
-                            <Code2 size={14} className="shrink-0" aria-hidden="true" />
-                            <span className="truncate">room-8f4c2a19.js</span>
-                          </span>
-                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300 shrink-0">
-                            JavaScript
-                          </span>
-                        </div>
-                        <div className="text-zinc-200 pt-1 whitespace-pre">
-                          <div>1 &nbsp; function greetTeam(room) &#123;</div>
-                          <div>2 &nbsp;&nbsp;&nbsp; return `Live in room #$&#123;room&#125;`;</div>
-                          <div>3 &nbsp; &#125;</div>
-                          <div className="text-emerald-400">
-                            4 &nbsp; console.log(greetTeam(&quot;8f4c2a19&quot;));
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeStep === 2 && (
-                    <motion.div
-                      key="step-2"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                      className="my-auto flex flex-col items-center text-center space-y-5"
-                    >
-                      <div className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
-                        Step 3 of 4 • Share Room ID or URL
-                      </div>
-                      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-5 space-y-4 shadow-xl">
-                        <div className="flex items-center justify-between text-xs text-zinc-400">
-                          <span className="inline-flex items-center gap-1.5 font-medium text-zinc-200">
-                            <Share2 size={14} aria-hidden="true" />
-                            Invite Collaborators
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
-                            <Check size={13} aria-hidden="true" />
-                            Copied!
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 font-mono text-xs text-white min-w-0">
-                          <span className="truncate min-w-0 flex-1 text-left">
-                            https://livecodeshare.vercel.app/room/8f4c2a19
-                          </span>
-                          <Copy size={13} className="shrink-0 text-zinc-400" aria-hidden="true" />
-                        </div>
-                        <p className="text-xs text-zinc-400">
-                          Send the full link or just Room ID <code className="text-white">8f4c2a19</code> to your team.
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {activeStep === 3 && (
-                    <motion.div
-                      key="step-3"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.25 }}
-                      className="my-auto space-y-4"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
-                          Step 4 of 4 • Teammates Join &amp; Code Live
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
-                          <Users size={12} aria-hidden="true" />2 live peers
+                        <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300 shrink-0">
+                          JavaScript
                         </span>
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2.5">
-                          <div className="text-[11px] font-mono text-zinc-400">Teammate pastes ID</div>
-                          <div className="flex items-center gap-2">
-                            <div className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 font-mono text-xs text-white">
-                              8f4c2a19
-                            </div>
-                            <span className="rounded-lg bg-white text-zinc-950 px-3 py-1.5 text-xs font-semibold">
-                              Join
-                            </span>
-                          </div>
-                        </div>
-                        <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2">
-                          <div className="text-[11px] font-mono text-zinc-400">Real-Time Output</div>
-                          <div className="font-mono text-xs text-emerald-400">
-                            &gt; Live in room #8f4c2a19
-                          </div>
-                          <div className="text-[11px] text-zinc-400">Synced with Maya &amp; Alex</div>
+                      <div className="text-zinc-200 pt-1 whitespace-pre">
+                        <div>1 &nbsp; function greetTeam(room) &#123;</div>
+                        <div>2 &nbsp;&nbsp;&nbsp; return `Live in room #$&#123;room&#125;`;</div>
+                        <div>3 &nbsp; &#125;</div>
+                        <div className="text-emerald-400">
+                          4 &nbsp; console.log(greetTeam(&quot;8f4c2a19&quot;));
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                  </div>
+                )}
+
+                {activeStep === 2 && (
+                  <div
+                    key="step-2"
+                    className="my-auto flex flex-col items-center text-center space-y-5 animate-in fade-in"
+                  >
+                    <div className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
+                      Step 3 of 4 • Share Room ID or URL
+                    </div>
+                    <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900 p-5 space-y-4 shadow-xl">
+                      <div className="flex items-center justify-between text-xs text-zinc-400">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-zinc-200">
+                          <Share2 size={14} aria-hidden="true" />
+                          Invite Collaborators
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-emerald-400 font-medium">
+                          <Check size={13} aria-hidden="true" />
+                          Copied!
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 font-mono text-xs text-white min-w-0">
+                        <span className="truncate min-w-0 flex-1 text-left">
+                          https://livecodeshare.vercel.app/room/8f4c2a19
+                        </span>
+                        <Copy size={13} className="shrink-0 text-zinc-400" aria-hidden="true" />
+                      </div>
+                      <p className="text-xs text-zinc-400">
+                        Send the full link or just Room ID <code className="text-white">8f4c2a19</code> to your team.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {activeStep === 3 && (
+                  <div key="step-3" className="my-auto space-y-4 animate-in fade-in">
+                    <div className="flex items-center justify-between">
+                      <span className="rounded-full border border-zinc-700 bg-zinc-900 px-3 py-1 text-[11px] font-mono text-zinc-300">
+                        Step 4 of 4 • Teammates Join &amp; Code Live
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                        <Users size={12} aria-hidden="true" />2 live peers
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2.5">
+                        <div className="text-[11px] font-mono text-zinc-400">Teammate pastes ID</div>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-1.5 font-mono text-xs text-white">
+                            8f4c2a19
+                          </div>
+                          <span className="rounded-lg bg-white text-zinc-950 px-3 py-1.5 text-xs font-semibold">
+                            Join
+                          </span>
+                        </div>
+                      </div>
+                      <div className="rounded-xl border border-zinc-800 bg-zinc-900 p-4 space-y-2">
+                        <div className="text-[11px] font-mono text-zinc-400">Real-Time Output</div>
+                        <div className="font-mono text-xs text-emerald-400">
+                          &gt; Live in room #8f4c2a19
+                        </div>
+                        <div className="text-[11px] text-zinc-400">Synced with Maya &amp; Alex</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
 
                 {/* Bottom Timeline Progress Bar */}
                 <div className="pt-6 space-y-2">

@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { MoveHorizontal, Check, X, Sparkles, Radio, Play } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Reveal } from '@/components/home/Reveal';
 
 interface ProcessStep {
   num: string;
@@ -53,19 +53,13 @@ export function SpotlightComparisonSection() {
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="py-20 md:py-28 bg-background border-b border-border"
+      className="cv-auto py-20 md:py-28 bg-background border-b border-border"
     >
       <div className="container px-4 md:px-6 mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Sticky Narrative Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-3"
-            >
+            <Reveal className="space-y-3">
               <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
                 <Sparkles size={13} aria-hidden="true" />
                 Live Comparison
@@ -77,19 +71,20 @@ export function SpotlightComparisonSection() {
                 Why teams replace screen sharing with shared rooms
               </h2>
               <p className="text-muted-foreground leading-relaxed">
-                Drag the divider—or use arrow keys on the handle—to compare compressed call
+                Drag the divider—or adjust the slider below—to compare compressed call
                 screen-sharing against real-time DOM editing.
               </p>
-            </motion.div>
+            </Reveal>
 
-            {/* Interactive Step List */}
-            <div className="space-y-2.5" role="list" aria-label="Three-step collaboration flow">
+            {/* Interactive Step Selector */}
+            <div className="space-y-2.5" aria-label="Three-step collaboration flow">
               {STEPS.map((step, index) => {
                 const isActive = activeStep === index;
                 return (
                   <button
                     key={step.num}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveStep(index)}
                     className={cn(
                       'w-full text-left rounded-xl border p-4 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -121,13 +116,7 @@ export function SpotlightComparisonSection() {
           </div>
 
           {/* Right Column: Interactive Before / After Comparison Canvas */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
+          <Reveal className="lg:col-span-7">
             <div
               ref={containerRef}
               onPointerDown={(e) => {
@@ -235,12 +224,12 @@ export function SpotlightComparisonSection() {
                       Video Screen-Share
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">
+                  <span className="font-mono text-[11px] text-zinc-400 hidden sm:inline">
                     480p stream • Read-only
                   </span>
                 </div>
 
-                <div className="font-mono text-[11px] sm:text-xs md:text-sm space-y-1.5 leading-5 sm:leading-6 text-zinc-500 blur-[1.4px] opacity-80 flex-1 overflow-hidden whitespace-nowrap">
+                <div className="font-mono text-[11px] sm:text-xs md:text-sm space-y-1.5 leading-5 sm:leading-6 text-zinc-400 blur-[1.4px] opacity-90 flex-1 overflow-hidden whitespace-nowrap">
                   <div>1 export function binarySearch(arr: number[], target: number) &#123;</div>
                   <div>2 &nbsp;&nbsp;let left = 0, right = arr.length - 1;</div>
                   <div>3 &nbsp;&nbsp;while (left &lt;= right) &#123;</div>
@@ -252,7 +241,7 @@ export function SpotlightComparisonSection() {
                   <div>9 &nbsp;&nbsp;return -1;</div>
                 </div>
 
-                <div className="mt-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3.5 py-2.5 flex items-center justify-between font-mono text-xs text-zinc-500">
+                <div className="mt-auto rounded-xl bg-zinc-950/90 border border-zinc-800 px-3.5 py-2.5 flex items-center justify-between font-mono text-xs text-zinc-400">
                   <span>&quot;Can you zoom in? The text is blurry.&quot;</span>
                   <span>No live execution</span>
                 </div>
@@ -283,7 +272,7 @@ export function SpotlightComparisonSection() {
               />
               <span>LiveCodeShare ({100 - splitPercent}%)</span>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

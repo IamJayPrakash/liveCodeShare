@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Users, Check, Copy, Terminal } from 'lucide-react';
 
 interface PreviewSnippet {
@@ -157,9 +156,18 @@ export function HeroIdePreview() {
       {/* Window Title Bar */}
       <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-zinc-900/90 border-b border-zinc-800">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
+          <span
+            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600"
+            aria-hidden="true"
+          />
+          <span
+            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600"
+            aria-hidden="true"
+          />
+          <span
+            className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600"
+            aria-hidden="true"
+          />
           <span className="ml-1.5 sm:ml-2 font-mono text-xs text-zinc-400 truncate">
             {active.filename}
           </span>
@@ -230,34 +238,26 @@ export function HeroIdePreview() {
         aria-labelledby={`hero-ide-tab-${active.id}`}
         className="p-4 font-mono text-xs sm:text-[13px] leading-6 overflow-x-auto min-h-[240px] relative"
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.id}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.18 }}
-          >
-            {active.lines.map((line, idx) => (
-              <div key={idx} className="flex items-center gap-4">
-                <span className="w-5 text-right select-none text-zinc-400 tabular-nums">
-                  {idx + 1}
-                </span>
-                <span className="text-zinc-200 whitespace-pre">
-                  {line || ' '}
-                  {idx === 2 && (
-                    <span className="inline-flex items-center ml-2 align-middle">
-                      <span className="inline-block w-0.5 h-4 bg-white animate-pulse" />
-                      <span className="ml-1 rounded px-1.5 py-0 text-[10px] font-sans font-semibold bg-white text-zinc-950">
-                        Maya
-                      </span>
+        <div key={active.id} className="animate-in fade-in">
+          {active.lines.map((line, idx) => (
+            <div key={idx} className="flex items-center gap-4">
+              <span className="w-5 text-right select-none text-zinc-400 tabular-nums">
+                {idx + 1}
+              </span>
+              <span className="text-zinc-200 whitespace-pre">
+                {line || ' '}
+                {idx === 2 && (
+                  <span className="inline-flex items-center ml-2 align-middle">
+                    <span className="inline-block w-0.5 h-4 bg-white animate-pulse" />
+                    <span className="ml-1 rounded px-1.5 py-0 text-[10px] font-sans font-semibold bg-white text-zinc-950">
+                      Maya
                     </span>
-                  )}
-                </span>
-              </div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+                  </span>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Output Console Strip */}
@@ -269,9 +269,7 @@ export function HeroIdePreview() {
           </span>
           <span className="text-[11px] text-emerald-400">{active.runtime}</span>
         </div>
-        <div className="text-zinc-100 font-medium">
-          {hasRun ? active.output : '> Running...'}
-        </div>
+        <div className="text-zinc-100 font-medium">{hasRun ? active.output : '> Running...'}</div>
       </div>
     </div>
   );

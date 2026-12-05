@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
 
 interface MetricItem {
   target: number;
@@ -47,36 +46,48 @@ function AnimatedNumber({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const prefersReducedMotion = useReducedMotion();
-  const [value, setValue] = useState<number>(target === 0 ? 0 : 0);
+  const [value, setValue] = useState<number>(target);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!inView || target === 0 || prefersReducedMotion) return;
+    if (target === 0 || hasAnimatedRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
 
-    const duration = 700;
-    const start = performance.now();
     let frameId = 0;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || hasAnimatedRef.current) return;
+        hasAnimatedRef.current = true;
+        observer.disconnect();
 
-    const tick = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(target * eased));
-      if (progress < 1) {
+        const duration = 600;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.round(target * eased));
+          if (progress < 1) {
+            frameId = requestAnimationFrame(tick);
+          }
+        };
         frameId = requestAnimationFrame(tick);
-      }
+      },
+      { threshold: 0.4 },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
     };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [inView, target, prefersReducedMotion]);
-
-  const displayValue = prefersReducedMotion ? target : value;
+  }, [target]);
 
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
-      {displayValue}
+      {value}
       {suffix}
     </span>
   );
@@ -93,11 +104,7 @@ export function MetricsStrip() {
           {METRICS.map((item) => (
             <div key={item.label} className="py-7 px-4 sm:px-6 text-center lg:text-left">
               <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground font-mono">
-                <AnimatedNumber
-                  target={item.target}
-                  prefix={item.prefix}
-                  suffix={item.suffix}
-                />
+                <AnimatedNumber target={item.target} prefix={item.prefix} suffix={item.suffix} />
               </div>
               <div className="mt-1.5 text-sm font-semibold text-foreground">{item.label}</div>
               <div className="mt-0.5 text-xs text-muted-foreground">{item.sublabel}</div>
