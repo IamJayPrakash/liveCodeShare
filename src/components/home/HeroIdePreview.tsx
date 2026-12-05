@@ -155,15 +155,17 @@ export function HeroIdePreview() {
   return (
     <div className="w-full rounded-2xl bg-zinc-950 text-zinc-100 border border-zinc-800 shadow-[0_24px_80px_-20px_rgba(0,0,0,0.45)] overflow-hidden">
       {/* Window Title Bar */}
-      <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/90 border-b border-zinc-800">
-        <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-zinc-600" aria-hidden="true" />
-          <span className="h-3 w-3 rounded-full bg-zinc-600" aria-hidden="true" />
-          <span className="h-3 w-3 rounded-full bg-zinc-600" aria-hidden="true" />
-          <span className="ml-2 font-mono text-xs text-zinc-400">{active.filename}</span>
+      <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-zinc-900/90 border-b border-zinc-800">
+        <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 shrink-0 rounded-full bg-zinc-600" aria-hidden="true" />
+          <span className="ml-1.5 sm:ml-2 font-mono text-xs text-zinc-400 truncate">
+            {active.filename}
+          </span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div className="hidden sm:flex items-center gap-1.5 rounded-full bg-zinc-800 border border-zinc-700 px-2.5 py-0.5 text-[11px] font-medium text-zinc-200">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <Users size={11} aria-hidden="true" />

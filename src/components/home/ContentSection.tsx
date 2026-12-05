@@ -112,7 +112,7 @@ export function ContentSection() {
           <div
             role="tablist"
             aria-label="Collaborative coding workflows"
-            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-muted border border-border p-1.5"
+            className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-2xl sm:rounded-full bg-muted border border-border p-1.5"
           >
             {WORKFLOWS.map((tab) => {
               const isSelected = tab.id === activeTab;
@@ -149,7 +149,7 @@ export function ContentSection() {
         {/* Scroll-Parallax Split Showcase Panel */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <motion.div style={{ y: leftY }} className="lg:col-span-7">
-            <div className="rounded-2xl bg-card text-card-foreground border border-border p-7 md:p-10 shadow-sm">
+            <div className="rounded-2xl bg-card text-card-foreground border border-border p-5 sm:p-7 md:p-10 shadow-sm">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -181,7 +181,11 @@ export function ContentSection() {
                   </ul>
 
                   <div className="pt-2">
-                    <Button onClick={launchWorkflowRoom} size="lg" className="gap-2 font-semibold">
+                    <Button
+                      onClick={launchWorkflowRoom}
+                      size="lg"
+                      className="w-full sm:w-auto gap-2 font-semibold"
+                    >
                       <Code size={16} aria-hidden="true" />
                       Launch {current.label} Room
                       <ArrowRight size={16} aria-hidden="true" />

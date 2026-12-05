@@ -216,7 +216,7 @@ export function HowItWorksSection() {
               </div>
 
               {/* Animated Stage */}
-              <div className="p-6 sm:p-8 min-h-[340px] sm:min-h-[380px] flex flex-col justify-between bg-grid-pattern">
+              <div className="p-4 sm:p-6 md:p-8 min-h-[320px] sm:min-h-[380px] flex flex-col justify-between bg-grid-pattern">
                 <AnimatePresence mode="wait">
                   {activeStep === 0 && (
                     <motion.div
@@ -268,17 +268,17 @@ export function HowItWorksSection() {
                         </span>
                         <span className="font-mono text-xs text-emerald-400">Connected</span>
                       </div>
-                      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/95 p-5 font-mono text-xs sm:text-sm space-y-2 shadow-xl">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-2.5 text-zinc-400">
-                          <span className="inline-flex items-center gap-2 text-zinc-200">
-                            <Code2 size={14} aria-hidden="true" />
-                            room-8f4c2a19.js
+                      <div className="rounded-2xl border border-zinc-800 bg-zinc-900/95 p-4 sm:p-5 font-mono text-xs sm:text-sm space-y-2 shadow-xl overflow-x-auto">
+                        <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-2.5 text-zinc-400">
+                          <span className="inline-flex items-center gap-2 text-zinc-200 truncate min-w-0">
+                            <Code2 size={14} className="shrink-0" aria-hidden="true" />
+                            <span className="truncate">room-8f4c2a19.js</span>
                           </span>
-                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300">
+                          <span className="rounded bg-zinc-800 px-2 py-0.5 text-[11px] text-zinc-300 shrink-0">
                             JavaScript
                           </span>
                         </div>
-                        <div className="text-zinc-200 pt-1">
+                        <div className="text-zinc-200 pt-1 whitespace-pre">
                           <div>1 &nbsp; function greetTeam(room) &#123;</div>
                           <div>2 &nbsp;&nbsp;&nbsp; return `Live in room #$&#123;room&#125;`;</div>
                           <div>3 &nbsp; &#125;</div>
@@ -313,8 +313,10 @@ export function HowItWorksSection() {
                             Copied!
                           </span>
                         </div>
-                        <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 font-mono text-xs text-white">
-                          <span>https://livecodeshare.vercel.app/room/8f4c2a19</span>
+                        <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3.5 py-2.5 font-mono text-xs text-white min-w-0">
+                          <span className="truncate min-w-0 flex-1 text-left">
+                            https://livecodeshare.vercel.app/room/8f4c2a19
+                          </span>
                           <Copy size={13} className="shrink-0 text-zinc-400" aria-hidden="true" />
                         </div>
                         <p className="text-xs text-zinc-400">

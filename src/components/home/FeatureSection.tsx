@@ -70,7 +70,7 @@ export function FeatureSection() {
                   Socket.IO WebSockets—ideal for live pairing and technical interviews.
                 </p>
                 <div className="rounded-xl bg-muted border border-border px-3.5 py-3 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
-                  <span className="inline-flex items-center gap-2 text-foreground">
+                  <span className="inline-flex items-center gap-2 text-foreground min-w-0 break-all sm:break-normal">
                     <Link2 size={14} className="shrink-0" aria-hidden="true" />
                     <span>livecodeshare.app/room/8f4c2a19</span>
                   </span>

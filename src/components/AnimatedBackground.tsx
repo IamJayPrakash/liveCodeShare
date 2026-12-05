@@ -197,7 +197,7 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[380px] md:h-[440px] bg-black border-y border-zinc-800 overflow-hidden"
+      className="relative w-full h-[280px] sm:h-[340px] md:h-[420px] bg-black border-y border-zinc-800 overflow-hidden"
     >
       <canvas
         ref={canvasRef}

@@ -145,25 +145,28 @@ export function SpotlightComparisonSection() {
               onPointerLeave={() => {
                 isDraggingRef.current = false;
               }}
-              className="relative h-[380px] sm:h-[430px] w-full rounded-2xl border border-border bg-zinc-950 shadow-2xl overflow-hidden select-none touch-none"
+              className="relative h-[360px] sm:h-[420px] w-full rounded-2xl border border-border bg-zinc-950 shadow-2xl overflow-hidden select-none touch-none"
             >
               {/* Layer A (Full Width Underneath): Crisp LiveCodeShare Editor */}
-              <div className="absolute inset-0 flex flex-col bg-zinc-950 text-zinc-100 p-5 sm:p-6">
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-zinc-950 px-2.5 py-0.5 text-[11px] font-bold">
+              <div className="absolute inset-0 flex flex-col bg-zinc-950 text-zinc-100 p-4 sm:p-6">
+                <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3 mb-3 sm:mb-4">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-zinc-950 px-2.5 py-0.5 text-[11px] font-bold shrink-0">
                       <Check size={12} aria-hidden="true" />
                       LiveCodeShare Sync
                     </span>
-                    <span className="font-mono text-xs text-zinc-400">solution.ts</span>
+                    <span className="font-mono text-xs text-zinc-400 truncate hidden sm:inline">
+                      solution.ts
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 shrink-0">
                     <Radio size={12} aria-hidden="true" />
-                    2 cursors active
+                    <span className="hidden sm:inline">2 cursors active</span>
+                    <span className="sm:hidden">2 live</span>
                   </span>
                 </div>
 
-                <div className="font-mono text-xs sm:text-sm space-y-1.5 leading-6 text-zinc-100 flex-1">
+                <div className="font-mono text-[11px] sm:text-xs md:text-sm space-y-1.5 leading-5 sm:leading-6 text-zinc-100 flex-1 overflow-hidden whitespace-nowrap">
                   <div>
                     <span className="text-zinc-400 mr-4 select-none">1</span>
                     <span className="text-zinc-300">export function</span>{' '}
@@ -222,20 +225,22 @@ export function SpotlightComparisonSection() {
               {/* Layer B (Clipped Left): Blurry Legacy Screen-Share Comparison */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 flex flex-col bg-zinc-900 text-zinc-400 p-5 sm:p-6 pointer-events-none"
+                className="absolute inset-0 flex flex-col bg-zinc-900 text-zinc-400 p-4 sm:p-6 pointer-events-none"
                 style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
               >
-                <div className="flex items-center justify-between border-b border-zinc-800 pb-3 mb-4">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-center justify-between gap-2 border-b border-zinc-800 pb-3 mb-3 sm:mb-4">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 px-2.5 py-0.5 text-[11px] font-bold">
                       <X size={12} />
                       Video Screen-Share
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-zinc-500">480p stream • Read-only</span>
+                  <span className="font-mono text-[11px] text-zinc-500 hidden sm:inline">
+                    480p stream • Read-only
+                  </span>
                 </div>
 
-                <div className="font-mono text-xs sm:text-sm space-y-1.5 leading-6 text-zinc-500 blur-[1.4px] opacity-80 flex-1">
+                <div className="font-mono text-[11px] sm:text-xs md:text-sm space-y-1.5 leading-5 sm:leading-6 text-zinc-500 blur-[1.4px] opacity-80 flex-1 overflow-hidden whitespace-nowrap">
                   <div>1 export function binarySearch(arr: number[], target: number) &#123;</div>
                   <div>2 &nbsp;&nbsp;let left = 0, right = arr.length - 1;</div>
                   <div>3 &nbsp;&nbsp;while (left &lt;= right) &#123;</div>

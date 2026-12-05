@@ -18,6 +18,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import { useSocket } from '@/hooks/useSocket';
+import { useIsMobile } from '@/hooks/use-mobile';
 import {
   Select,
   SelectContent,
@@ -120,6 +121,7 @@ interface CodeEditorProps {
 const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
   // ===== STATE MANAGEMENT =====
   const socket = useSocket();
+  const isMobile = useIsMobile();
   const [language, setLanguage] = useState<LanguageType>('javascript');
   const [code, setCode] = useState(BOILERPLATE.javascript);
   const [output, setOutput] = useState('');
@@ -426,16 +428,16 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
   // ===== RENDER =====
   return (
     <TooltipProvider>
-      <div className="h-[calc(100vh-3.5rem)] flex flex-col">
+      <div className="h-[calc(100dvh-3.5rem)] flex flex-col">
         {/* Toolbar */}
         <div className="border-b p-2 bg-card">
           <div className="flex flex-wrap items-center justify-between gap-2">
             {/* Language Selector */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 min-w-0">
               <Select value={language} onValueChange={handleLanguageChange}>
                 <SelectTrigger
                   aria-label="Select programming language"
-                  className="w-[155px] h-8 bg-background border-border text-foreground"
+                  className="w-[132px] sm:w-[160px] h-8 bg-background border-border text-foreground"
                 >
                   <SelectValue />
                 </SelectTrigger>
@@ -548,9 +550,10 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
                 value={code}
                 onChange={handleEditorChange}
                 options={{
-                  fontSize: 14,
+                  fontSize: isMobile ? 13 : 14,
                   lineNumbers: 'on',
-                  minimap: { enabled: true },
+                  lineNumbersMinChars: isMobile ? 3 : 5,
+                  minimap: { enabled: !isMobile },
                   fontFamily: 'var(--font-mono), monospace',
                   fontLigatures: true,
                   cursorBlinking: 'smooth',
