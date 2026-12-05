@@ -41,7 +41,7 @@ class Circle {
     if (!this.active || !this.ctx) return;
     this.ctx.beginPath();
     this.ctx.arc(this.pos.x, this.pos.y, this.radius, 0, 2 * Math.PI, false);
-    this.ctx.fillStyle = `rgba(156,217,249,${this.active})`;
+    this.ctx.fillStyle = `rgba(255,255,255,${this.active})`;
     this.ctx.fill();
   }
 }
@@ -124,7 +124,7 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ children, title
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(closePoint.x, closePoint.y);
-        ctx.strokeStyle = `rgba(156,217,249,${p.active})`;
+        ctx.strokeStyle = `rgba(255,255,255,${p.active})`;
         ctx.stroke();
       });
     }
@@ -188,13 +188,17 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ children, title
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[500px] bg-primary overflow-hidden">
-      <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full z-0" />
+    <div
+      ref={containerRef}
+      className="relative w-full h-[380px] md:h-[440px] bg-black border-y border-zinc-800 overflow-hidden"
+    >
+      <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full z-0 opacity-85" />
+      <div className="absolute inset-0 bg-radial from-transparent via-black/40 to-black/85 z-[1] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-center w-full px-4">
-        <h2 className="text-4xl md:text-5xl text-primary-foreground font-bold mb-4">
-          {title} <span className="font-thin">{subtitle}</span>
+        <h2 className="text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">
+          {title} <span className="font-light text-zinc-400">{subtitle}</span>
         </h2>
-        {children}
+        <div className="text-zinc-300">{children}</div>
       </div>
     </div>
   );

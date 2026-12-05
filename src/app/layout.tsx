@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import Script from 'next/script';
 
-import { defaultMetadata, getWebsiteSchema, getOrganizationSchema, getSoftwareApplicationSchema } from '@/lib/metaData';
+import {
+  defaultMetadata,
+  getWebsiteSchema,
+  getOrganizationSchema,
+  getSoftwareApplicationSchema,
+} from '@/lib/metaData';
 
 import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
@@ -13,12 +17,16 @@ import { Toaster } from '@/components/ui/sonner';
 import { ConnectionStatus } from '@/components/ConnectionStatus';
 import { AdSense } from '@/components/AdSense';
 import { CookieConsent } from '@/components/CookieConsent';
+import { AgenticSupport } from '@/components/AgenticSupport';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const viewport: Viewport = {
-  themeColor: '#0a192f',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
 };
 
 export const metadata: Metadata = defaultMetadata;
@@ -29,8 +37,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="LLMs Full Documentation"
+          href="/llms-full.txt"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -54,8 +69,9 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <SocketProvider>
           <ThemeProvider defaultTheme="dark" storageKey="livecode-theme">
+            <AgenticSupport />
             <ConnectionStatus />
-            <div className="min-h-screen bg-background font-sans antialiased">
+            <div className="min-h-screen bg-background text-foreground font-sans antialiased">
               <main className="flex min-h-screen flex-col">{children}</main>
               <CookieConsent />
             </div>
@@ -68,4 +84,3 @@ export default function RootLayout({
     </html>
   );
 }
-

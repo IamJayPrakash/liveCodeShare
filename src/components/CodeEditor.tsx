@@ -33,7 +33,7 @@ import {
 } from '@/components/ui/tooltip';
 import { ResizablePanel, ResizablePanelGroup, ResizableHandle } from '@/components/ui/resizable';
 import { Button } from '@/components/ui/button';
-import { Play, Download, Copy, Loader2 } from 'lucide-react';
+import { Play, Download, Copy, Loader2, Terminal, Trash2 } from 'lucide-react';
 import { LanguageBadge } from './LanguageBadge';
 import { toast } from 'sonner';
 
@@ -433,7 +433,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
             {/* Language Selector */}
             <div className="flex items-center gap-2">
               <Select value={language} onValueChange={handleLanguageChange}>
-                <SelectTrigger className="w-[140px] h-8">
+                <SelectTrigger className="w-[155px] h-8 bg-background border-border text-foreground">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -540,9 +540,28 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
           <ResizableHandle withHandle />
           {/* Output Console Panel */}
           <ResizablePanel defaultSize="30%" minSize="15%">
-            <div className="h-full p-2 bg-black/70 font-mono text-sm overflow-auto">
-              <div className="p-2 text-gray-300 whitespace-pre-wrap">
-                {output || `// Output will appear here when you run your code\n// Keyboard Shortcuts:\n// • ${modKey}+Enter: Run Code\n// • ${modKey}+S: Download\n// • ${modKey}+Shift+C: Copy`}
+            <div className="h-full flex flex-col bg-zinc-950 text-zinc-100 font-mono text-sm border-t border-border">
+              <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-300">
+                <span className="flex items-center gap-1.5 font-medium">
+                  <Terminal size={13} className="text-zinc-200" aria-hidden="true" />
+                  Output Console
+                </span>
+                {output && (
+                  <button
+                    type="button"
+                    onClick={() => setOutput('')}
+                    className="inline-flex items-center gap-1 text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    aria-label="Clear output"
+                  >
+                    <Trash2 size={12} aria-hidden="true" />
+                    <span>Clear</span>
+                  </button>
+                )}
+              </div>
+              <div className="flex-1 p-3 overflow-auto">
+                <div className="text-zinc-200 whitespace-pre-wrap leading-relaxed">
+                  {output || `// Output will appear here when you run your code\n// Keyboard Shortcuts:\n// • ${modKey}+Enter: Run Code\n// • ${modKey}+S: Download\n// • ${modKey}+Shift+C: Copy`}
+                </div>
               </div>
             </div>
           </ResizablePanel>

@@ -82,7 +82,7 @@ export default function FAQClient() {
                                 <AccordionItem
                                     key={index}
                                     value={`item-${index}`}
-                                    className="border rounded-xl px-6 bg-card hover:bg-accent/5 transition-colors"
+                                    className="border border-border rounded-xl px-6 bg-card text-card-foreground shadow-xs"
                                 >
                                     <AccordionTrigger className="text-left text-lg font-semibold py-6 hover:no-underline">
                                         {faq.question}

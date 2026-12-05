@@ -76,7 +76,7 @@ export default function ContactClient() {
                     >
                         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
                             <div className="lg:col-span-2">
-                                <Card className="h-full shadow-lg border-primary/10">
+                                <Card className="bg-card text-card-foreground border border-border shadow-md">
                                     <CardHeader className="space-y-1">
                                         <CardTitle className="text-2xl flex items-center gap-3">
                                             <div className="p-2 bg-primary/10 rounded-lg">
@@ -189,7 +189,7 @@ export default function ContactClient() {
                             </div>
 
                             <div className="space-y-6">
-                                <Card className="shadow-md border-primary/5">
+                                <Card className="bg-card text-card-foreground border border-border shadow-md">
                                     <CardHeader>
                                         <CardTitle className="text-xl flex items-center gap-3">
                                             <div className="p-2 bg-primary/10 rounded-lg">
@@ -246,16 +246,16 @@ export default function ContactClient() {
                                     </CardContent>
                                 </Card>
 
-                                <Card className="bg-primary/5 border-primary/20 shadow-none">
+                                <Card className="bg-card text-card-foreground border border-border shadow-md">
                                     <CardContent className="pt-6">
-                                        <h3 className="font-bold flex items-center gap-2 mb-3">
+                                        <h3 className="font-bold flex items-center gap-2 mb-3 text-foreground">
                                             <FaGithub className="h-5 w-5 text-primary" />
                                             Technical Issue?
                                         </h3>
                                         <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
                                             Reporting a bug or requesting a feature? Our GitHub Issue tracker is the fastest way to get it onto our roadmap.
                                         </p>
-                                        <Button variant="default" className="w-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-11" asChild>
+                                        <Button variant="default" className="w-full font-semibold h-11" asChild>
                                             <a href="https://github.com/iamjayprakash/livecodeshare/issues" target="_blank" rel="noopener noreferrer">
                                                 Open GitHub Issue
                                                 <FaGithub size={16} className="ml-2" />

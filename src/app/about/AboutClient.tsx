@@ -20,13 +20,13 @@ export default function AboutClient() {
                 </div>
             </AnimatedBackground>
 
-            <main className="flex-1">
-                <div className="container py-12 md:py-16">
+            <main className="flex-1 bg-background">
+                <div className="container mx-auto px-4 py-12 md:py-16">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        className="mx-auto max-w-3xl space-y-8"
+                        className="mx-auto max-w-3xl space-y-6 rounded-2xl bg-card text-card-foreground border border-border p-6 md:p-10 shadow-sm"
                     >
                         <div className="text-center space-y-3">
                             {/* <h1 className="text-4xl font-bold tracking-tight md:text-5xl">About LiveCodeShare</h1> */}

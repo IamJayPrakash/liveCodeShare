@@ -11,11 +11,10 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full border-t bg-background pt-12 pb-8 relative">
-      {/* Decorative gradient element */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
+    <footer className="w-full border-t border-border bg-card text-card-foreground pt-12 pb-8 relative">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-foreground/30 to-transparent" />
 
-      <div className="container px-4 md:px-8 lg:px-12 py-8">
+      <div className="container mx-auto px-4 md:px-8 lg:px-12 py-8">
         {/* Main footer content */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8">
           {/* Brand section with enhanced styling */}
@@ -37,7 +36,7 @@ export function Footer() {
                 href="https://github.com/iamjayprakash/livecodeshare"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
+                className="rounded-full p-2.5 bg-secondary border border-border text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 shadow-xs"
                 aria-label="GitHub"
               >
                 <FaGithub size={18} />
@@ -46,7 +45,7 @@ export function Footer() {
                 href="https://twitter.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
+                className="rounded-full p-2.5 bg-secondary border border-border text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 shadow-xs"
                 aria-label="Twitter"
               >
                 <FaTwitter size={18} />
@@ -55,14 +54,14 @@ export function Footer() {
                 href="https://www.linkedin.com/in/iamjayprakash"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
+                className="rounded-full p-2.5 bg-secondary border border-border text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 shadow-xs"
                 aria-label="LinkedIn"
               >
                 <FaLinkedin size={18} />
               </Link>
               <Link
                 href="mailto:iammrjayprakash@gmail.com"
-                className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
+                className="rounded-full p-2.5 bg-secondary border border-border text-secondary-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all duration-200 shadow-xs"
                 aria-label="Email"
               >
                 <Mail size={18} />
@@ -129,6 +128,13 @@ export function Footer() {
                 <span className="group-hover:underline">Terms of Service</span>
                 <ExternalLink size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </Link>
+              <Link
+                href="/llms.txt"
+                className="text-sm text-muted-foreground hover:text-primary transition-colors group flex items-center"
+              >
+                <span className="group-hover:underline">llms.txt (AI Docs)</span>
+                <ExternalLink size={12} className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+              </Link>
             </nav>
           </div>
 
@@ -140,15 +146,15 @@ export function Footer() {
             </div>
             <div className="flex flex-col space-y-3">
               <p className="text-sm text-muted-foreground mb-2">Toggle between light and dark mode</p>
-              <div className="flex items-center p-3 rounded-lg bg-secondary/40 backdrop-blur-sm">
+              <div className="flex items-center p-3 rounded-xl bg-muted border border-border">
                 <ThemeToggle />
-                <span className="ml-3 text-sm font-medium">Theme</span>
+                <span className="ml-3 text-sm font-medium text-foreground">Theme</span>
               </div>
             </div>
           </div>
         </div>
 
-        <Separator className="my-8 opacity-30" />
+        <Separator className="my-8" />
 
         {/* Bottom footer with enhanced styling */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -156,7 +162,7 @@ export function Footer() {
             <span>© {currentYear} LiveCodeShare. All rights reserved.</span>
           </p>
 
-          <div className="flex items-center text-sm bg-secondary/30 px-4 py-2 rounded-full">
+          <div className="flex items-center text-sm bg-muted border border-border px-4 py-2 rounded-full">
             <span className="text-muted-foreground">Crafted with</span>
             <Heart size={14} className="mx-1.5 text-destructive animate-pulse" fill="currentColor" />
             <span className="text-muted-foreground">for developers</span>
