@@ -2,53 +2,19 @@
 import { getServerSideSitemap, ISitemapField } from 'next-sitemap';
 
 export async function GET() {
-  // You can fetch dynamic routes from your database here
-  // For example, all room IDs that should be indexed
-  const rooms = [
-    { id: '1', lastModified: new Date().toISOString() },
-    { id: '2', lastModified: new Date().toISOString() },
-    // Add more static rooms or fetch dynamically
+  const now = new Date().toISOString();
+  const showcaseRooms = [
+    { id: 'demo', priority: 0.9, changefreq: 'weekly' as const },
+    { id: '1', priority: 0.6, changefreq: 'weekly' as const },
+    { id: '2', priority: 0.6, changefreq: 'weekly' as const },
   ];
 
-  const roomEntries: ISitemapField[] = rooms.map((room) => ({
+  const roomEntries: ISitemapField[] = showcaseRooms.map((room) => ({
     loc: `https://livecodeshare.vercel.app/room/${room.id}`,
-    lastmod: room.lastModified,
-    changefreq: 'weekly', // Matches the ISitemapField type
-    priority: 0.7,
+    lastmod: now,
+    changefreq: room.changefreq,
+    priority: room.priority,
   }));
 
-  const staticPages: ISitemapField[] = [
-    {
-      loc: 'https://livecodeshare.vercel.app',
-      lastmod: new Date().toISOString(),
-      changefreq: 'daily', // Matches the ISitemapField type
-      priority: 1.0,
-    },
-    {
-      loc: 'https://livecodeshare.vercel.app/about',
-      lastmod: new Date().toISOString(),
-      changefreq: 'monthly',
-      priority: 0.8,
-    },
-    {
-      loc: 'https://livecodeshare.vercel.app/contact',
-      lastmod: new Date().toISOString(),
-      changefreq: 'monthly',
-      priority: 0.8,
-    },
-    {
-      loc: 'https://livecodeshare.vercel.app/help',
-      lastmod: new Date().toISOString(),
-      changefreq: 'monthly',
-      priority: 0.8,
-    },
-    {
-      loc: 'https://livecodeshare.vercel.app/privacy-policy',
-      lastmod: new Date().toISOString(),
-      changefreq: 'yearly',
-      priority: 0.5,
-    },
-  ];
-
-  return getServerSideSitemap([...staticPages, ...roomEntries]);
+  return getServerSideSitemap(roomEntries);
 }

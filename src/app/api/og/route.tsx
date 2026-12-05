@@ -7,9 +7,10 @@ export const runtime = 'edge';
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
 
-  // Get dynamic params
   const title = searchParams.get('title') || 'LiveCodeShare';
-  const description = searchParams.get('description') || 'Real-time code collaboration platform';
+  const description =
+    searchParams.get('description') ||
+    'Real-time collaborative code editor & online compiler across 15+ languages';
 
   return new ImageResponse(
     (
@@ -21,9 +22,9 @@ export async function GET(req: NextRequest) {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#111827',
+          backgroundColor: '#09090b',
           backgroundImage:
-            'radial-gradient(circle at 25px 25px, #333 2%, transparent 0%), radial-gradient(circle at 75px 75px, #333 2%, transparent 0%)',
+            'radial-gradient(circle at 25px 25px, #27272a 1.5%, transparent 0%), radial-gradient(circle at 75px 75px, #27272a 1.5%, transparent 0%)',
           backgroundSize: '100px 100px',
           fontFamily:
             'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
@@ -32,7 +33,7 @@ export async function GET(req: NextRequest) {
         <div
           style={{
             display: 'flex',
-            padding: '40px 80px',
+            padding: '48px 80px',
             width: '100%',
             textAlign: 'center',
             alignItems: 'center',
@@ -44,26 +45,32 @@ export async function GET(req: NextRequest) {
             style={{
               display: 'flex',
               alignItems: 'center',
-              marginBottom: 40,
+              marginBottom: 36,
             }}
           >
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
-              <rect width="24" height="24" rx="4" fill="#4F46E5" />
-              <path
-                d="M7 8h10M7 12h10M7 16h10"
-                stroke="white"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                width: 64,
+                height: 64,
+                borderRadius: 14,
+                backgroundColor: '#ffffff',
+                color: '#09090b',
+                fontSize: 28,
+                fontWeight: 800,
+              }}
+            >
+              &lt;/&gt;
+            </div>
             <span
               style={{
-                marginLeft: 16,
+                marginLeft: 18,
                 fontSize: 48,
-                fontWeight: 'bold',
-                background: 'linear-gradient(90deg, #4F46E5 0%, #60A5FA 100%)',
-                backgroundClip: 'text',
-                color: 'transparent',
+                fontWeight: 800,
+                color: '#ffffff',
+                letterSpacing: '-0.02em',
               }}
             >
               LiveCodeShare
@@ -71,23 +78,24 @@ export async function GET(req: NextRequest) {
           </div>
           <h1
             style={{
-              fontSize: 60,
-              fontWeight: 'bold',
-              color: 'white',
-              lineHeight: 1.2,
+              fontSize: 56,
+              fontWeight: 800,
+              color: '#fafafa',
+              lineHeight: 1.15,
               margin: 0,
               marginBottom: 20,
+              maxWidth: 960,
             }}
           >
             {title}
           </h1>
           <p
             style={{
-              fontSize: 28,
-              color: '#D1D5DB',
+              fontSize: 26,
+              color: '#a1a1aa',
               margin: 0,
               lineHeight: 1.4,
-              maxWidth: 900,
+              maxWidth: 860,
             }}
           >
             {description}

@@ -7,15 +7,18 @@ import { Input } from '@/components/ui/input';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Code, Sparkles, Terminal, Zap, Users } from 'lucide-react';
+import { ArrowRight, Code, Globe, Sparkles, Terminal, Users } from 'lucide-react';
 import { Header } from '@/components/Header';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Footer } from '@/components/Footer';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import { HeroIdePreview } from '@/components/home/HeroIdePreview';
 import { LanguageMarquee } from '@/components/home/LanguageMarquee';
+import { MetricsStrip } from '@/components/home/MetricsStrip';
 import { FeatureSection } from '@/components/home/FeatureSection';
+import { SpotlightComparisonSection } from '@/components/home/SpotlightComparisonSection';
 import { ContentSection } from '@/components/home/ContentSection';
 import { BlogSection } from '@/components/home/BlogSection';
 import { FAQSection } from '@/components/home/FAQSection';
@@ -50,6 +53,7 @@ export default function Home() {
   return (
     <AppLayout>
       <ScrollProgress />
+      <ScrollToTopButton />
       <Header userCount={0} />
 
       <section
@@ -79,20 +83,21 @@ export default function Home() {
               >
                 <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-foreground shadow-2xs">
                   <Sparkles size={13} aria-hidden="true" />
-                  <span>Real-Time Sync &bull; 15 Languages &bull; Zero Setup</span>
+                  <span>Free Online Code Share &bull; 15 Languages &bull; No Sign-up</span>
                 </div>
 
                 <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl xl:text-6xl leading-[1.08]">
-                  Code together.
+                  Share code online.
                   <span className="block text-muted-foreground font-semibold mt-1">
-                    Ship without friction.
+                    Collaborate in real time.
                   </span>
                 </h1>
 
-                <p className="mx-auto lg:mx-0 max-w-[560px] text-base sm:text-lg text-muted-foreground leading-relaxed">
+                <p className="mx-auto lg:mx-0 max-w-[580px] text-base sm:text-lg text-muted-foreground leading-relaxed">
                   <strong className="font-semibold text-foreground">LiveCodeShare</strong> is a
-                  minimalist, real-time collaborative IDE powered by Monaco. Spin up a private room
-                  in one click, edit live, and execute code across 15 runtimes.
+                  free browser-based collaborative IDE built for developers worldwide. Spin up a
+                  private room in one click, share your link, edit live with Monaco, and execute
+                  code across 15 languages—zero setup or account required.
                 </p>
               </motion.div>
 
@@ -172,12 +177,12 @@ export default function Home() {
                 className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs font-medium text-muted-foreground"
               >
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border px-3.5 py-1.5">
-                  <Zap size={13} className="text-foreground" aria-hidden="true" />
-                  WebSocket Sync
+                  <Globe size={13} className="text-foreground" aria-hidden="true" />
+                  Share Worldwide via Link
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border px-3.5 py-1.5">
                   <Terminal size={13} className="text-foreground" aria-hidden="true" />
-                  Monaco Editor
+                  Run 15 Languages Live
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-card border border-border px-3.5 py-1.5">
                   <Users size={13} className="text-foreground" aria-hidden="true" />
@@ -202,7 +207,11 @@ export default function Home() {
 
       <LanguageMarquee />
 
+      <MetricsStrip />
+
       <FeatureSection />
+
+      <SpotlightComparisonSection />
 
       <ContentSection />
 

@@ -80,9 +80,7 @@ export const defaultMetadata: Metadata = {
   verification: {
     google: '1mlwv5pCe6_Ncql6DKNDstpFNiDWNEt8FPKblJ0fAI0',
     other: {
-      bing: 'BING_VERIFICATION_CODE', // If you want later
-      yandex: 'YANDEX_VERIFICATION_CODE',
-      "google-adsense-account": "ca-pub-9129390699994968",
+      'google-adsense-account': 'ca-pub-9129390699994968',
     },
   },
   openGraph: {
@@ -95,16 +93,10 @@ export const defaultMetadata: Metadata = {
       'Share, edit, and collaborate on code in real-time with LiveCodeShare. Built for developers, teams, educators, and interviewers. Fast, free, and powerful.',
     images: [
       {
-        url: `${siteUrl}/og-image.png`,
+        url: `${siteUrl}/api/og`,
         width: 1200,
         height: 630,
         alt: 'LiveCodeShare - Real-Time Collaborative Code Editor',
-      },
-      {
-        url: `${siteUrl}/secondary-og-image.png`,
-        width: 800,
-        height: 600,
-        alt: 'Collaborate Online with LiveCodeShare',
       },
     ],
   },
@@ -115,7 +107,7 @@ export const defaultMetadata: Metadata = {
       'Collaborate on code instantly with syntax highlighting, live rooms, and customizable themes. Perfect for developers, interviews, and educators.',
     site: '@IamJayPrakash',
     creator: '@IamJayPrakash',
-    images: [`${siteUrl}/twitter-image.png`],
+    images: [`${siteUrl}/api/og`],
   },
   icons: {
     icon: '/favicon.ico',
@@ -133,11 +125,6 @@ export const defaultMetadata: Metadata = {
         type: 'image/png',
         sizes: '16x16',
         url: '/favicon-16x16.png',
-      },
-      {
-        rel: 'mask-icon',
-        url: '/safari-pinned-tab.svg',
-        color: '#5bbad5',
       },
     ],
   },
@@ -161,7 +148,13 @@ export function generateMetadata({
   ogImage?: string;
 }): Metadata {
   const fullUrl = path ? `${siteUrl}${path}` : siteUrl;
-  const imageUrl = ogImage || `${siteUrl}/og-image.png`;
+  const fallbackParams = new URLSearchParams({
+    title: title || 'LiveCodeShare',
+    description:
+      description ||
+      'Real-time collaborative code editor & online compiler across 15+ languages',
+  });
+  const imageUrl = ogImage || `${siteUrl}/api/og?${fallbackParams.toString()}`;
 
   return {
     ...defaultMetadata,
@@ -201,11 +194,6 @@ export function getWebsiteSchema() {
     name: 'LiveCodeShare',
     alternateName: 'Live Code Sharing and Real-time Collaboration',
     url: siteUrl,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${siteUrl}/search?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
   };
 }
 
@@ -215,10 +203,10 @@ export function getOrganizationSchema() {
     '@type': 'Organization',
     name: 'LiveCodeShare',
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/android-chrome-512x512.png`,
     sameAs: [
       'https://github.com/IamJayPrakash',
-      'https://linkedin.com/in/jayprakash-dev', // Add if available
+      'https://linkedin.com/in/jayprakash-dev',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -242,18 +230,13 @@ export function getSoftwareApplicationSchema() {
       price: '0',
       priceCurrency: 'USD',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '1240',
-    },
     featureList: [
       'Real-time collaborative editing',
       'Syntax highlighting for multiple languages',
       'Instant room creation',
       'No signup required',
     ],
-    screenshot: `${siteUrl}/og-image.png`,
+    screenshot: `${siteUrl}/api/og`,
   };
 }
 
@@ -269,21 +252,18 @@ export function getHowToSchema() {
         '@type': 'HowToStep',
         name: 'Create a Room',
         text: 'Click on the "Create Room" button from the homepage to start a new collaborative coding session.',
-        image: `${siteUrl}/images/step1-create.png`,
         url: `${siteUrl}/help#create-room`,
       },
       {
         '@type': 'HowToStep',
         name: 'Invite Collaborators',
         text: 'Copy the room URL and share it with friends or colleagues to join you in real-time.',
-        image: `${siteUrl}/images/step2-invite.png`,
         url: `${siteUrl}/help#invite`,
       },
       {
         '@type': 'HowToStep',
         name: 'Collaborate Live',
         text: 'Write, edit, and review code together in real-time. Changes are synced instantly.',
-        image: `${siteUrl}/images/step3-collab.png`,
         url: `${siteUrl}/help#collaborate`,
       },
     ],

@@ -7,6 +7,7 @@ export const runtime = 'edge';
 export function GET() {
   const content = `User-agent: *
 Allow: /
+Allow: /api/og
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
@@ -24,6 +25,7 @@ Host: livecodeshare.vercel.app
     status: 200,
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600',
     },
   });
 }

@@ -4,6 +4,7 @@ import { Users } from 'lucide-react';
 import { ShareRoomButton } from './ShareRoomButton';
 import { ThemeToggle } from './theme/ThemeToggle';
 import { RoomInfo } from './RoomInfo';
+import { CommandPalette } from './CommandPalette';
 
 interface HeaderProps {
   /** Optional Room ID if currently in a room */
@@ -65,20 +66,20 @@ export function Header({ roomId, userCount }: HeaderProps) {
           )}
         </div>
 
-        <nav className="flex items-center gap-2 md:gap-5" aria-label="Main navigation">
+        <nav className="flex items-center gap-2 sm:gap-3 lg:gap-5 shrink-0" aria-label="Main navigation">
           {roomId && <ShareRoomButton roomId={roomId} />}
           {roomId && <RoomInfo roomId={roomId} userCount={userCount} />}
           {!roomId && (
             <>
               <Link
                 href="/about"
-                className="hidden text-sm font-medium text-muted-foreground hover:text-foreground transition-colors md:inline-block"
+                className="hidden whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground transition-colors md:inline-block"
               >
                 About
               </Link>
               <Link
                 href="/faq"
-                className="hidden text-sm font-medium text-muted-foreground hover:text-foreground transition-colors md:inline-block"
+                className="hidden whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground transition-colors md:inline-block"
               >
                 FAQ
               </Link>
@@ -86,7 +87,7 @@ export function Header({ roomId, userCount }: HeaderProps) {
           )}
           <Link
             href="/help"
-            className="hidden text-sm font-medium text-muted-foreground hover:text-foreground transition-colors sm:inline-block"
+            className="hidden whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground transition-colors sm:inline-block"
             aria-label="Learn how to use LiveCodeShare"
           >
             How to use?
@@ -94,11 +95,12 @@ export function Header({ roomId, userCount }: HeaderProps) {
           {!roomId && (
             <Link
               href="/room/demo"
-              className="hidden sm:inline-flex items-center rounded-full bg-primary text-primary-foreground px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
+              className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center rounded-full bg-primary text-primary-foreground px-3.5 py-1.5 text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               Open Editor
             </Link>
           )}
+          <CommandPalette />
           <ThemeToggle />
         </nav>
       </div>
