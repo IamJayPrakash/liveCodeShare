@@ -32,9 +32,10 @@ npm run test:coverage  # Jest single run with coverage (--passWithNoTests)
 ## Architecture & Key Paths
 
 - `src/app/` — App Router pages (`page.tsx`, `layout.tsx`, `room/[id]/page.tsx`, `[id]/page.tsx`, `about/`, `contact/`, `faq/`, `help/`, `privacy-policy/`, `terms/`, `sitemap.ts`, `robots.txt/route.ts`, `server-sitemap.xml/route.ts`).
+- `src/app/api/execute/route.ts` & `src/lib/codeExecution.ts` — Server-side code execution endpoint routing to `PISTON_API_URL` (when set) or Codapi / Wandbox / Kotlin Playground.
 - `src/app/api/health/route.ts` — Checks reachability of `NEXT_PUBLIC_SOCKET_URL`.
 - `src/app/api/og/route.tsx` — Dynamic Open Graph image route (`@vercel/og`).
-- `src/components/CodeEditor.tsx` — Core Monaco editor, language selector (15 languages), Piston execution integration, debounced sync (300ms), keyboard shortcuts, and resizable editor/output panes.
+- `src/components/CodeEditor.tsx` — Core Monaco editor, language selector (15 languages), `/api/execute` execution integration, debounced sync (300ms), keyboard shortcuts, and resizable editor/output panes.
 - `src/components/RoomPageClient.tsx` — Room shell wiring `CodeEditor`, `Header`, and `useSocket` / `useRoomUserCount`.
 - `src/context/SocketContext.tsx` & `src/hooks/useSocket.ts` — Singleton Socket.IO client (`autoConnect: false`, `reconnectionAttempts: 5`) pointed at `NEXT_PUBLIC_SOCKET_URL` (defaults to `http://localhost:3001`).
 - `src/hooks/useCollaboration.tsx` & `src/lib/socket.ts` — Auxiliary collaboration state and socket helper.
@@ -60,7 +61,7 @@ Keep client (`src/components/CodeEditor.tsx`, `src/hooks/`) and server (`socket-
   - `next lint` was removed in Next.js 16; use `npm run lint` (`eslint .`) with `eslint.config.mjs`.
   - Keep `images.remotePatterns` in `next.config.ts` (avoid deprecated `images.domains`).
   - Keep Server Components (`page.tsx`, `layout.tsx`) clean of client-only hooks; place interactive UI in `*Client.tsx` components with `'use client'`.
-- **Environment Variables:** `NEXT_PUBLIC_SOCKET_URL` (client/API health check), `PORT` (socket server). Never commit or expose `.env` secrets.
+- **Environment Variables:** `NEXT_PUBLIC_SOCKET_URL` (client/API health check), `PORT` (socket server), optional `PISTON_API_URL` & `PISTON_API_KEY` (custom Piston execution backend). Never commit or expose `.env` secrets.
 
 ## Verification Checklist
 

@@ -302,41 +302,47 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
   }, [socket, roomId, code, language]);
 
   /**
-   * CALLBACK: Execute code using Piston API
+   * CALLBACK: Execute code via server-side execution endpoint
    * 
-   * Sends code to Piston API for real compilation and execution.
-   * Supports 15+ programming languages.
-   * 
-   * API: https://github.com/engineer-man/piston
-   * Free, open-source, no API key required
+   * Sends code to `/api/execute`, which routes to a configured Piston instance
+   * or free public sandboxes (Codapi / Wandbox) across 15 programming languages.
    */
   const runCode = useCallback(async () => {
+    if (!code.trim()) {
+      setOutput('Error: No code to execute');
+      toast.error('No code to execute');
+      return;
+    }
+
     setIsRunning(true);
     setOutput('Running code...');
 
     try {
-      const langInfo = LANGUAGES.find(l => l.id === language);
+      const langInfo = LANGUAGES.find((l) => l.id === language);
 
-      // Call Piston API for code execution
-      const response = await fetch('https://emkc.org/api/v2/piston/execute', {
+      const response = await fetch('/api/execute', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           language: langInfo?.pistonId || language,
-          version: '*', // Use latest version
-          files: [{ content: code }]
-        })
+          code,
+        }),
       });
 
-      const data = await response.json();
+      const data = (await response.json()) as {
+        ok?: boolean;
+        stdout?: string;
+        stderr?: string;
+        error?: string;
+      };
 
-      if (data.run) {
-        // Display stdout or stderr
-        const output = data.run.stdout || data.run.stderr || 'No output';
-        setOutput(`> ${output}`);
+      if (response.ok && data.ok) {
+        const resultOutput = data.stdout || data.stderr || 'No output';
+        setOutput(`> ${resultOutput}`);
         toast.success('Code executed successfully');
       } else {
-        setOutput('Error: Failed to execute code');
+        const errorDetails = data.error || data.stderr || 'Failed to execute code';
+        setOutput(`Error: ${errorDetails}`);
         toast.error('Execution failed');
       }
     } catch (error) {
