@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Github, Twitter, Mail, Heart, ExternalLink, Code, FileCode, Sparkles, Linkedin } from 'lucide-react';
+import { Mail, Heart, ExternalLink, Code, FileCode, Sparkles } from 'lucide-react';
+import { FaGithub, FaTwitter, FaLinkedin } from 'react-icons/fa';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { Separator } from '@/components/ui/separator';
 
@@ -39,7 +40,7 @@ export function Footer() {
                 className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
                 aria-label="GitHub"
               >
-                <Github size={18} />
+                <FaGithub size={18} />
               </Link>
               <Link
                 href="https://twitter.com"
@@ -48,7 +49,7 @@ export function Footer() {
                 className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
                 aria-label="Twitter"
               >
-                <Twitter size={18} />
+                <FaTwitter size={18} />
               </Link>
               <Link
                 href="https://www.linkedin.com/in/iamjayprakash"
@@ -57,7 +58,7 @@ export function Footer() {
                 className="rounded-full p-2.5 bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-200 transform hover:-translate-y-1 shadow-sm"
                 aria-label="LinkedIn"
               >
-                <Linkedin size={18} />
+                <FaLinkedin size={18} />
               </Link>
               <Link
                 href="mailto:iammrjayprakash@gmail.com"

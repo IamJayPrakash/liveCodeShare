@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Send, Mail, MessageSquare, Github, Linkedin } from 'lucide-react';
+import { Send, Mail, MessageSquare } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { Header } from '@/components/Header';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { Footer } from '@/components/Footer';
@@ -215,7 +216,7 @@ export default function ContactClient() {
 
                                         <div className="flex items-start gap-4">
                                             <div className="p-2 bg-muted rounded-full">
-                                                <Linkedin className="h-4 w-4" />
+                                                <FaLinkedin className="h-4 w-4" />
                                             </div>
                                             <div>
                                                 <h3 className="font-semibold text-sm">LinkedIn</h3>
@@ -230,7 +231,7 @@ export default function ContactClient() {
 
                                         <div className="flex items-start gap-4">
                                             <div className="p-2 bg-muted rounded-full">
-                                                <Github className="h-4 w-4" />
+                                                <FaGithub className="h-4 w-4" />
                                             </div>
                                             <div>
                                                 <h3 className="font-semibold text-sm">Community & Code</h3>
@@ -248,7 +249,7 @@ export default function ContactClient() {
                                 <Card className="bg-primary/5 border-primary/20 shadow-none">
                                     <CardContent className="pt-6">
                                         <h3 className="font-bold flex items-center gap-2 mb-3">
-                                            <Github className="h-5 w-5 text-primary" />
+                                            <FaGithub className="h-5 w-5 text-primary" />
                                             Technical Issue?
                                         </h3>
                                         <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
@@ -257,7 +258,7 @@ export default function ContactClient() {
                                         <Button variant="default" className="w-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-11" asChild>
                                             <a href="https://github.com/iamjayprakash/livecodeshare/issues" target="_blank" rel="noopener noreferrer">
                                                 Open GitHub Issue
-                                                <Github size={16} className="ml-2" />
+                                                <FaGithub size={16} className="ml-2" />
                                             </a>
                                         </Button>
                                     </CardContent>

@@ -506,9 +506,9 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
         </div>
 
         {/* Editor & Output Panel */}
-        <ResizablePanelGroup direction="vertical" className="flex-grow">
+        <ResizablePanelGroup orientation="vertical" className="flex-grow">
           {/* Code Editor Panel */}
-          <ResizablePanel defaultSize={70} minSize={30}>
+          <ResizablePanel defaultSize="70%" minSize="30%">
             <div className="h-full overflow-hidden">
               <Editor
                 height="100%"
@@ -533,7 +533,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
           </ResizablePanel>
           <ResizableHandle withHandle />
           {/* Output Console Panel */}
-          <ResizablePanel defaultSize={30} minSize={15}>
+          <ResizablePanel defaultSize="30%" minSize="15%">
             <div className="h-full p-2 bg-black/70 font-mono text-sm overflow-auto">
               <div className="p-2 text-gray-300 whitespace-pre-wrap">
                 {output || `// Output will appear here when you run your code\n// Keyboard Shortcuts:\n// • ${modKey}+Enter: Run Code\n// • ${modKey}+S: Download\n// • ${modKey}+Shift+C: Copy`}
