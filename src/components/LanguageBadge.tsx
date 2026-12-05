@@ -79,5 +79,5 @@ export const LanguageBadge: React.FC<LanguageBadgeProps> = ({ language, size = '
     lg: 'text-lg',
   };
 
-  return <Icon className={cn(langInfo.color, sizeClasses[size])} />;
+  return <Icon className={cn(langInfo.color, sizeClasses[size])} aria-hidden="true" />;
 };

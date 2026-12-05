@@ -433,7 +433,10 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
             {/* Language Selector */}
             <div className="flex items-center gap-2">
               <Select value={language} onValueChange={handleLanguageChange}>
-                <SelectTrigger className="w-[155px] h-8 bg-background border-border text-foreground">
+                <SelectTrigger
+                  aria-label="Select programming language"
+                  className="w-[155px] h-8 bg-background border-border text-foreground"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -455,8 +458,14 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
               {/* Copy Button */}
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon" onClick={copyCode} className="h-8 w-8">
-                    <Copy size={16} />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={copyCode}
+                    className="h-8 w-8"
+                    aria-label="Copy code to clipboard"
+                  >
+                    <Copy size={16} aria-hidden="true" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -474,8 +483,14 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
               {/* Download Button */}
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="ghost" size="icon" onClick={downloadCode} className="h-8 w-8">
-                    <Download size={16} />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={downloadCode}
+                    className="h-8 w-8"
+                    aria-label="Download code file"
+                  >
+                    <Download size={16} aria-hidden="true" />
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent>
@@ -492,8 +507,19 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
               {/* Run Button */}
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button variant="default" size="sm" onClick={runCode} disabled={isRunning} className="gap-1">
-                    {isRunning ? <Loader2 size={14} className="animate-spin" /> : <Play size={14} />}
+                  <Button
+                    variant="default"
+                    size="sm"
+                    onClick={runCode}
+                    disabled={isRunning}
+                    className="gap-1"
+                    aria-label="Run code"
+                  >
+                    {isRunning ? (
+                      <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Play size={14} aria-hidden="true" />
+                    )}
                     <span>Run</span>
                   </Button>
                 </TooltipTrigger>
@@ -540,7 +566,12 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ roomId }) => {
           <ResizableHandle withHandle />
           {/* Output Console Panel */}
           <ResizablePanel defaultSize="30%" minSize="15%">
-            <div className="h-full flex flex-col bg-zinc-950 text-zinc-100 font-mono text-sm border-t border-border">
+            <div
+              role="region"
+              aria-label="Output Console"
+              aria-live="polite"
+              className="h-full flex flex-col bg-zinc-950 text-zinc-100 font-mono text-sm border-t border-border"
+            >
               <div className="flex items-center justify-between px-3 py-1.5 bg-zinc-900 border-b border-zinc-800 text-xs text-zinc-300">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Terminal size={13} className="text-zinc-200" aria-hidden="true" />

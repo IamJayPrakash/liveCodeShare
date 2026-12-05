@@ -58,15 +58,15 @@ export default function ContactClient() {
     return (
         <AppLayout>
             <Header userCount={0} />
-            <AnimatedBackground title="Contact Us" subtitle="We're here to help" >
+            <AnimatedBackground title="Contact Us" subtitle="We're here to help" headingLevel="h1">
                 <div className="mt-4 px-4">
-                    <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-xl text-zinc-200 max-w-2xl mx-auto leading-relaxed">
                         Have questions about our <strong>online code sharing</strong> tool? We&apos;d love to hear from you.
                     </p>
                 </div>
             </AnimatedBackground>
 
-            <main className="flex-1 bg-background">
+            <div className="flex-1 bg-background">
                 <div className="container py-12 md:py-16 px-4 mx-auto">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -91,6 +91,8 @@ export default function ContactClient() {
                                             <motion.div
                                                 initial={{ opacity: 0, scale: 0.9 }}
                                                 animate={{ opacity: 1, scale: 1 }}
+                                                role="status"
+                                                aria-live="polite"
                                                 className="text-center py-12 space-y-6"
                                             >
                                                 <div className="mx-auto bg-green-500/10 rounded-full p-4 w-20 h-20 flex items-center justify-center">
@@ -166,19 +168,19 @@ export default function ContactClient() {
                                                 <Button type="submit" size="lg" className="w-full h-12 text-lg font-medium transition-all hover:shadow-md" disabled={formState.submitting}>
                                                     {formState.submitting ? (
                                                         <>
-                                                            <div className="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-background border-r-transparent"></div>
+                                                            <div aria-hidden="true" className="mr-3 h-5 w-5 animate-spin rounded-full border-2 border-background border-r-transparent"></div>
                                                             Processing...
                                                         </>
                                                     ) : (
                                                         <>
                                                             Send Message
-                                                            <Send size={18} className="ml-3" />
+                                                            <Send size={18} className="ml-3" aria-hidden="true" />
                                                         </>
                                                     )}
                                                 </Button>
 
                                                 {formState.error && (
-                                                    <p className="text-sm text-destructive font-medium bg-destructive/10 p-3 rounded-md text-center">
+                                                    <p role="alert" className="text-sm text-destructive font-medium bg-destructive/10 p-3 rounded-md text-center">
                                                         Oops! There was a problem sending your message. Please try again.
                                                     </p>
                                                 )}
@@ -267,7 +269,7 @@ export default function ContactClient() {
                         </div>
                     </motion.div>
                 </div>
-            </main>
+            </div>
 
             <Footer />
         </AppLayout>

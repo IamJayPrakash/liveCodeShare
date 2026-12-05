@@ -52,15 +52,15 @@ export default function FAQClient() {
     return (
         <AppLayout>
             <Header userCount={0} />
-            <AnimatedBackground title="FAQ" subtitle="Common Questions" >
+            <AnimatedBackground title="FAQ" subtitle="Common Questions" headingLevel="h1">
                 <div className="mt-4">
-                    <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-xl text-zinc-200 max-w-2xl mx-auto leading-relaxed">
                         Everything you need to know about our online code sharing platform.
                     </p>
                 </div>
             </AnimatedBackground>
 
-            <main className="flex-1 bg-background">
+            <div className="flex-1 bg-background">
                 <div className="container mx-auto py-16 md:py-24 max-w-4xl px-4">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -95,7 +95,7 @@ export default function FAQClient() {
                         </Accordion>
                     </motion.div>
                 </div>
-            </main>
+            </div>
 
             <Footer />
         </AppLayout>

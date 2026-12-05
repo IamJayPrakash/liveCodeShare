@@ -12,15 +12,15 @@ export default function AboutClient() {
     return (
         <AppLayout>
             <Header userCount={0} />
-            <AnimatedBackground title="About Us" subtitle="LiveCodeShare" >
+            <AnimatedBackground title="About Us" subtitle="LiveCodeShare" headingLevel="h1">
                 <div className="mt-4">
-                    <p className="text-xl text-primary-foreground/90 max-w-2xl mx-auto leading-relaxed">
+                    <p className="text-xl text-zinc-200 max-w-2xl mx-auto leading-relaxed">
                         Our mission is to make collaborative coding accessible and seamless.
                     </p>
                 </div>
             </AnimatedBackground>
 
-            <main className="flex-1 bg-background">
+            <div className="flex-1 bg-background">
                 <div className="container mx-auto px-4 py-12 md:py-16">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -122,7 +122,7 @@ export default function AboutClient() {
                         </div>
                     </motion.div>
                 </div>
-            </main>
+            </div>
 
             <Footer />
         </AppLayout>

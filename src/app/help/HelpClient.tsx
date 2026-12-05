@@ -55,8 +55,8 @@ export default function HelpClient() {
             __html: JSON.stringify(getHowToSchema()),
           }}
         />
-        <AnimatedBackground title="Help" subtitle="Your guide to using LiveCodeShare" />
-        <main className="flex-1 bg-background pb-16">
+        <AnimatedBackground title="Help" subtitle="Your guide to using LiveCodeShare" headingLevel="h1" />
+        <div className="flex-1 bg-background pb-16">
           <div className="container mx-auto px-4 py-12 md:py-16 max-w-5xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -64,9 +64,9 @@ export default function HelpClient() {
               transition={{ duration: 0.5 }}
               className="text-center space-y-3 mb-12"
             >
-              <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-foreground">
                 How to Use LiveCodeShare
-              </h1>
+              </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Master collaborative coding with our simple three-step workflow.
               </p>
@@ -95,7 +95,7 @@ export default function HelpClient() {
                             <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
                               {step.icon}
                             </div>
-                            <h2 className="text-2xl font-bold text-foreground">{step.title}</h2>
+                            <h3 className="text-2xl font-bold text-foreground">{step.title}</h3>
                           </div>
                           <p className="text-base text-muted-foreground leading-relaxed">
                             {step.description}
@@ -130,7 +130,7 @@ export default function HelpClient() {
               })}
             </div>
           </div>
-        </main>
+        </div>
         <Footer />
       </div>
     </AppLayout>

@@ -140,18 +140,24 @@ export function HeroIdePreview() {
       </div>
 
       {/* Language Switcher Tabs */}
-      <div className="flex items-center gap-1 px-3 py-2 bg-zinc-950 border-b border-zinc-800 overflow-x-auto">
+      <div
+        role="tablist"
+        aria-label="Preview programming language"
+        className="flex items-center gap-1 px-3 py-2 bg-zinc-950 border-b border-zinc-800 overflow-x-auto"
+      >
         {SNIPPETS.map((snippet) => {
           const isActive = snippet.id === active.id;
           return (
             <button
               key={snippet.id}
+              role="tab"
+              aria-selected={isActive}
               type="button"
               onClick={() => {
                 setActiveId(snippet.id);
                 setHasRun(true);
               }}
-              className={`relative px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`relative px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                 isActive
                   ? 'bg-zinc-800 text-white border border-zinc-700'
                   : 'text-zinc-400 hover:text-zinc-200'
@@ -175,7 +181,7 @@ export function HeroIdePreview() {
           >
             {active.lines.map((line, idx) => (
               <div key={idx} className="flex items-center gap-4">
-                <span className="w-5 text-right select-none text-zinc-600 tabular-nums">
+                <span className="w-5 text-right select-none text-zinc-400 tabular-nums">
                   {idx + 1}
                 </span>
                 <span className="text-zinc-200 whitespace-pre">

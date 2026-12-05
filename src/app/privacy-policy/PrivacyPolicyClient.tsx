@@ -11,8 +11,8 @@ export default function PrivacyPolicyClient() {
     return (
         <AppLayout>
             <Header userCount={0} />
-            <AnimatedBackground title="Privacy Policy" subtitle="-Your privacy matters to us"><div /></AnimatedBackground>
-            <main className="flex-1 bg-background">
+            <AnimatedBackground title="Privacy Policy" subtitle="Your privacy matters to us" headingLevel="h1"><div /></AnimatedBackground>
+            <div className="flex-1 bg-background">
                 <div className="container mx-auto px-4 py-12 md:py-16">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -127,13 +127,13 @@ export default function PrivacyPolicyClient() {
                                 to us at:
                             </p>
                             <p className="flex flex-col gap-1">
-                                <label>Email: livecodeshare@gmail.com</label>
-                                <label>Website: https://livecodeshare.vercel.app/</label>
+                                <span>Email: livecodeshare@gmail.com</span>
+                                <span>Website: https://livecodeshare.vercel.app/</span>
                             </p>
                         </div>
                     </motion.div>
                 </div>
-            </main>
+            </div>
 
             <Footer />
         </AppLayout>

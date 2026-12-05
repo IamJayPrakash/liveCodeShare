@@ -1,44 +1,47 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-    const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001';
+  const socketUrl = process.env.NEXT_PUBLIC_SOCKET_URL || 'http://localhost:3001';
+  const headers = { 'Cache-Control': 'no-store' };
 
-    try {
-        // Check if socket server is reachable
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-        const response = await fetch(socketUrl, {
-            signal: controller.signal,
-            method: 'GET',
-        });
+    const response = await fetch(socketUrl, {
+      signal: controller.signal,
+      method: 'GET',
+    });
 
-        clearTimeout(timeoutId);
+    clearTimeout(timeoutId);
 
-        if (response.ok || response.status === 404) {
-            // 404 is ok because socket.io server doesn't have a GET route at root
-            return NextResponse.json({
-                status: 'healthy',
-                socketUrl,
-                message: 'Socket server is reachable'
-            });
-        }
-
-        return NextResponse.json({
-            status: 'unhealthy',
-            socketUrl,
-            message: 'Socket server returned unexpected status'
-        }, { status: 503 });
-
-    } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-        const isTimeout = error instanceof Error && error.name === 'AbortError';
-
-        return NextResponse.json({
-            status: 'unhealthy',
-            socketUrl,
-            message: isTimeout ? 'Socket server timeout' : errorMessage,
-            isStarting: true // Render might be starting up
-        }, { status: 503 });
+    if (response.ok || response.status === 404) {
+      return NextResponse.json(
+        {
+          status: 'healthy',
+          message: 'Socket server is reachable',
+        },
+        { headers },
+      );
     }
+
+    return NextResponse.json(
+      {
+        status: 'unhealthy',
+        message: 'Socket server returned unexpected status',
+      },
+      { status: 503, headers },
+    );
+  } catch (error) {
+    const isTimeout = error instanceof Error && error.name === 'AbortError';
+
+    return NextResponse.json(
+      {
+        status: 'unhealthy',
+        message: isTimeout ? 'Socket server timeout' : 'Socket server unavailable',
+        isStarting: true,
+      },
+      { status: 503, headers },
+    );
+  }
 }

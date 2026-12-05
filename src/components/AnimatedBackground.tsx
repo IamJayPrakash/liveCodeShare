@@ -6,6 +6,7 @@ interface AnimatedBackgroundProps {
   children?: React.ReactNode;
   title: string;
   subtitle: string;
+  headingLevel?: 'h1' | 'h2';
 }
 
 interface Point {
@@ -46,7 +47,13 @@ class Circle {
   }
 }
 
-const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ children, title, subtitle }) => {
+const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
+  children,
+  title,
+  subtitle,
+  headingLevel = 'h2',
+}) => {
+  const HeadingTag = headingLevel;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -192,12 +199,16 @@ const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({ children, title
       ref={containerRef}
       className="relative w-full h-[380px] md:h-[440px] bg-black border-y border-zinc-800 overflow-hidden"
     >
-      <canvas ref={canvasRef} className="absolute top-0 left-0 w-full h-full z-0 opacity-85" />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute top-0 left-0 w-full h-full z-0 opacity-85"
+      />
       <div className="absolute inset-0 bg-radial from-transparent via-black/40 to-black/85 z-[1] pointer-events-none" />
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-center w-full px-4">
-        <h2 className="text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">
+        <HeadingTag className="text-4xl md:text-5xl text-white font-bold tracking-tight mb-4">
           {title} <span className="font-light text-zinc-400">{subtitle}</span>
-        </h2>
+        </HeadingTag>
         <div className="text-zinc-300">{children}</div>
       </div>
     </div>

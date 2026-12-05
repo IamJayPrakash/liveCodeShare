@@ -1,4 +1,4 @@
-import { executeCode } from '@/lib/codeExecution';
+import { executeCode, isValidPistonUrl } from '@/lib/codeExecution';
 
 describe('executeCode', () => {
   const originalEnv = process.env;
@@ -157,6 +157,21 @@ describe('executeCode', () => {
 
     expect(result.ok).toBe(false);
     expect(result.error).toBe('Unsupported language: brainfuck');
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  it('validates custom PISTON_API_URL against unsafe protocols or non-HTTPS remote hosts', async () => {
+    expect(isValidPistonUrl('https://piston.example.com/api/v2/execute')).toBe(true);
+    expect(isValidPistonUrl('http://localhost:2000/api/v2/execute')).toBe(true);
+    expect(isValidPistonUrl('http://127.0.0.1:2000/api/v2/execute')).toBe(true);
+    expect(isValidPistonUrl('http://169.254.169.254/latest/meta-data/')).toBe(false);
+    expect(isValidPistonUrl('file:///etc/passwd')).toBe(false);
+
+    process.env.PISTON_API_URL = 'http://169.254.169.254/latest/meta-data/';
+    const result = await executeCode({ language: 'python', code: 'print(1)' });
+
+    expect(result.ok).toBe(false);
+    expect(result.error).toBe('Invalid execution backend URL configuration');
     expect(global.fetch).not.toHaveBeenCalled();
   });
 });

@@ -67,12 +67,20 @@ export default function RootLayout({
         <AdSense />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring"
+        >
+          Skip to main content
+        </a>
         <SocketProvider>
           <ThemeProvider defaultTheme="dark" storageKey="livecode-theme">
             <AgenticSupport />
             <ConnectionStatus />
             <div className="min-h-screen bg-background text-foreground font-sans antialiased">
-              <main className="flex min-h-screen flex-col">{children}</main>
+              <main id="main-content" tabIndex={-1} className="flex min-h-screen flex-col outline-none">
+                {children}
+              </main>
               <CookieConsent />
             </div>
           </ThemeProvider>

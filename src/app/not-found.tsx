@@ -13,7 +13,7 @@ export default function NotFound() {
 
   return (
     <AppLayout>
-      <AnimatedBackground title="404!" subtitle="LiveCodeShare" >
+      <AnimatedBackground title="404!" subtitle="LiveCodeShare" headingLevel="h1">
       <div className="container flex flex-col items-center justify-center flex-1 py-12 md:py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -32,8 +32,8 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-4xl font-bold tracking-tight">404 - Room Not Found</h1>
-            <p className="text-muted-foreground">
+            <h2 className="text-4xl font-bold tracking-tight text-white">404 - Room Not Found</h2>
+            <p className="text-zinc-300">
               The coding room you&apos;re looking for doesn&apos;t exist or may have expired.
             </p>
           </div>

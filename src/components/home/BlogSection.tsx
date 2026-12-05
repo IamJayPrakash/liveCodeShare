@@ -1,14 +1,27 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, Calendar, Clock, User, ChevronLeft } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
 import { blogPosts, BlogPost } from '@/data/blogPosts';
 import { Button } from '@/components/ui/button';
 
+/**
+ * Defense-in-depth HTML sanitizer for static article markup:
+ * strips executable tags, inline event handlers, and javascript: URIs.
+ */
+function sanitizeBlogHtml(html: string): string {
+  return html
+    .replace(/<(script|iframe|object|embed|style|link|meta)[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<(script|iframe|object|embed|style|link|meta)[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(?:"javascript:[^"]*"|'javascript:[^']*')/gi, '$1="#"');
+}
+
 export function BlogSection() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const selectedPost = blogPosts.find((p) => p.id === selectedId);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' });
@@ -33,6 +46,11 @@ export function BlogSection() {
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
+  const handleClose = useCallback(() => {
+    setSelectedId(null);
+    lastTriggerRef.current?.focus();
+  }, []);
+
   return (
     <section className="py-20 bg-muted/40 relative overflow-hidden">
       <div className="container px-4 mx-auto relative z-10">
@@ -44,7 +62,7 @@ export function BlogSection() {
               viewport={{ once: true }}
               className="text-3xl md:text-4xl font-bold tracking-tight text-foreground"
             >
-              Connect. Learn. <span className="text-primary">Evolve.</span>
+              Connect. Learn. <span className="text-muted-foreground">Evolve.</span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, x: -20 }}
@@ -66,7 +84,7 @@ export function BlogSection() {
               className="rounded-full bg-card border-border"
               aria-label="Previous article"
             >
-              <ChevronLeft size={20} />
+              <ChevronLeft size={20} aria-hidden="true" />
             </Button>
             <Button
               variant="outline"
@@ -75,7 +93,7 @@ export function BlogSection() {
               className="rounded-full bg-card border-border"
               aria-label="Next article"
             >
-              <ChevronRight size={20} />
+              <ChevronRight size={20} aria-hidden="true" />
             </Button>
           </div>
         </div>
@@ -87,7 +105,14 @@ export function BlogSection() {
                 className="flex-[0_0_100%] md:flex-[0_0_50%] lg:flex-[0_0_33.33%] pl-6 min-w-0"
                 key={post.id}
               >
-                <BlogCard post={post} index={index} onClick={() => setSelectedId(post.id)} />
+                <BlogCard
+                  post={post}
+                  index={index}
+                  onOpen={(trigger) => {
+                    lastTriggerRef.current = trigger;
+                    setSelectedId(post.id);
+                  }}
+                />
               </div>
             ))}
           </div>
@@ -95,9 +120,7 @@ export function BlogSection() {
       </div>
 
       <AnimatePresence>
-        {selectedId && selectedPost && (
-          <BlogModal post={selectedPost} onClose={() => setSelectedId(null)} />
-        )}
+        {selectedId && selectedPost && <BlogModal post={selectedPost} onClose={handleClose} />}
       </AnimatePresence>
     </section>
   );
@@ -106,77 +129,99 @@ export function BlogSection() {
 function BlogCard({
   post,
   index,
-  onClick,
+  onOpen,
 }: {
   post: BlogPost;
   index: number;
-  onClick: () => void;
+  onOpen: (trigger: HTMLButtonElement) => void;
 }) {
   return (
-    <motion.div
+    <motion.article
       layoutId={`card-${post.id}`}
-      onClick={onClick}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="group cursor-pointer rounded-2xl bg-card text-card-foreground border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-primary/50 transition-all duration-300 flex flex-col h-full"
+      className="h-full"
     >
-      <motion.div
-        layoutId={`image-${post.id}`}
-        className={`h-44 w-full ${post.image} relative p-5 flex flex-col justify-between`}
+      <button
+        type="button"
+        onClick={(e) => onOpen(e.currentTarget)}
+        aria-label={`Read article: ${post.title}`}
+        className="group w-full text-left cursor-pointer rounded-2xl bg-card text-card-foreground border border-border overflow-hidden shadow-sm hover:shadow-xl hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-300 flex flex-col h-full"
       >
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-slate-950/30" />
-        <div className="relative z-10 flex justify-between items-start">
-          <span className="px-3 py-1 text-xs font-semibold bg-slate-950/75 text-white rounded-full border border-white/20">
-            {post.tags[0]}
-          </span>
-        </div>
-        <div className="relative z-10 text-white text-sm font-medium flex items-center gap-2">
-          <Calendar size={14} /> {post.date}
-        </div>
-      </motion.div>
-
-      <div className="p-6 flex flex-col flex-1 bg-card">
-        <motion.h3
-          layoutId={`title-${post.id}`}
-          className="text-xl font-bold mb-2.5 text-foreground group-hover:text-primary transition-colors line-clamp-2"
+        <motion.div
+          layoutId={`image-${post.id}`}
+          className={`h-44 w-full ${post.image} relative p-5 flex flex-col justify-between`}
         >
-          {post.title}
-        </motion.h3>
-        <p className="text-muted-foreground text-sm line-clamp-3 mb-4 flex-1 leading-relaxed">
-          {post.excerpt}
-        </p>
-        <div className="flex items-center justify-between text-xs text-muted-foreground mt-auto pt-4 border-t border-border">
-          <span className="flex items-center gap-1.5 font-medium">
-            <Clock size={12} /> {post.readTime}
-          </span>
-          <span className="flex items-center gap-1 text-primary font-semibold group-hover:translate-x-1 transition-transform">
-            Read more <ChevronRight size={14} />
-          </span>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/35" />
+          <div className="relative z-10 flex justify-between items-start">
+            <span className="px-3 py-1 text-xs font-semibold bg-black/80 text-white rounded-full border border-white/20">
+              {post.tags[0]}
+            </span>
+          </div>
+          <div className="relative z-10 text-white text-sm font-medium flex items-center gap-2">
+            <Calendar size={14} aria-hidden="true" /> {post.date}
+          </div>
+        </motion.div>
+
+        <div className="p-6 flex flex-col flex-1 bg-card w-full">
+          <motion.h3
+            layoutId={`title-${post.id}`}
+            className="text-xl font-bold mb-2.5 text-foreground group-hover:underline line-clamp-2"
+          >
+            {post.title}
+          </motion.h3>
+          <p className="text-muted-foreground text-sm line-clamp-3 mb-4 flex-1 leading-relaxed">
+            {post.excerpt}
+          </p>
+          <div className="flex items-center justify-between text-xs text-muted-foreground mt-auto pt-4 border-t border-border w-full">
+            <span className="flex items-center gap-1.5 font-medium">
+              <Clock size={12} aria-hidden="true" /> {post.readTime}
+            </span>
+            <span className="flex items-center gap-1 text-foreground font-semibold group-hover:translate-x-1 transition-transform">
+              Read more <ChevronRight size={14} aria-hidden="true" />
+            </span>
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </button>
+    </motion.article>
   );
 }
 
 function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = 'auto';
+      window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []);
+  }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-6">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="blog-modal-title"
+      className="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-6"
+    >
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/80 backdrop-blur-sm"
       />
 
       <motion.div
@@ -184,29 +229,22 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
         className="w-full max-w-4xl h-[85vh] bg-card text-card-foreground rounded-2xl shadow-2xl overflow-hidden relative z-50 flex flex-col border border-border"
       >
         <div className="h-12 bg-muted border-b border-border flex items-center px-4 justify-between shrink-0 z-40">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={onClose}
-              aria-label="Close article"
-              className="w-3.5 h-3.5 rounded-full bg-red-500 hover:bg-red-600 transition-colors shadow-xs cursor-pointer group flex items-center justify-center"
-            >
-              <X
-                size={9}
-                className="text-white opacity-0 group-hover:opacity-100 transition-opacity"
-              />
-            </button>
-            <div className="w-3.5 h-3.5 rounded-full bg-amber-400 shadow-xs" />
-            <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-xs" />
+          <div className="flex items-center gap-2" aria-hidden="true">
+            <span className="w-3 h-3 rounded-full bg-zinc-500" />
+            <span className="w-3 h-3 rounded-full bg-zinc-500" />
+            <span className="w-3 h-3 rounded-full bg-zinc-500" />
           </div>
           <div className="text-xs font-mono text-muted-foreground flex-1 text-center font-medium">
             livecodeshare.app / blog / {post.id}
           </div>
           <button
+            ref={closeButtonRef}
+            type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="text-muted-foreground hover:text-foreground p-1 rounded-md cursor-pointer"
+            aria-label="Close article dialog"
+            className="text-muted-foreground hover:text-foreground p-1.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -215,10 +253,11 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
             layoutId={`image-${post.id}`}
             className={`min-h-[240px] ${post.image} w-full relative p-6 md:p-8 flex flex-col justify-end`}
           >
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/25" />
 
             <div className="relative z-10 w-full max-w-3xl mx-auto">
               <motion.h2
+                id="blog-modal-title"
                 layoutId={`title-${post.id}`}
                 className="text-2xl md:text-4xl font-bold mb-5 text-white drop-shadow-sm"
               >
@@ -226,14 +265,14 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
               </motion.h2>
 
               <div className="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
-                <span className="px-3 py-1 bg-slate-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
-                  <User size={14} /> {post.author}
+                <span className="px-3 py-1 bg-zinc-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
+                  <User size={14} aria-hidden="true" /> {post.author}
                 </span>
-                <span className="px-3 py-1 bg-slate-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
-                  <Calendar size={14} /> {post.date}
+                <span className="px-3 py-1 bg-zinc-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
+                  <Calendar size={14} aria-hidden="true" /> {post.date}
                 </span>
-                <span className="px-3 py-1 bg-slate-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
-                  <Clock size={14} /> {post.readTime}
+                <span className="px-3 py-1 bg-zinc-900/90 text-white rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm">
+                  <Clock size={14} aria-hidden="true" /> {post.readTime}
                 </span>
               </div>
             </div>
@@ -244,10 +283,10 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
               className="prose dark:prose-invert prose-lg max-w-none
               prose-headings:font-bold prose-headings:text-foreground prose-h3:text-2xl prose-h3:mt-8
               prose-p:text-muted-foreground prose-p:leading-8
-              prose-a:text-primary prose-a:no-underline hover:prose-a:underline
+              prose-a:text-foreground prose-a:underline
               prose-code:bg-muted prose-code:text-foreground prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded-md prose-code:before:content-none prose-code:after:content-none
               prose-pre:bg-muted prose-pre:border prose-pre:border-border"
-              dangerouslySetInnerHTML={{ __html: post.content }}
+              dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.content) }}
             />
 
             <div className="my-12 p-8 border border-border rounded-2xl bg-muted/50 shadow-sm text-center">
@@ -259,7 +298,7 @@ function BlogModal({ post, onClose }: { post: BlogPost; onClose: () => void }) {
               </h3>
               <Button size="lg" onClick={onClose} className="rounded-full px-8 h-11 shadow-sm">
                 Launch Editor
-                <ChevronRight size={18} className="ml-2" />
+                <ChevronRight size={18} className="ml-2" aria-hidden="true" />
               </Button>
             </div>
           </div>

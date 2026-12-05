@@ -13,7 +13,43 @@ export interface ExecuteCodeResult {
   provider: ExecutionProvider;
 }
 
+export const SUPPORTED_EXECUTION_LANGUAGES = [
+  'javascript',
+  'typescript',
+  'python',
+  'java',
+  'cpp',
+  'c',
+  'csharp',
+  'go',
+  'rust',
+  'php',
+  'ruby',
+  'swift',
+  'kotlin',
+  'scala',
+  'r',
+] as const;
+
+export type SupportedExecutionLanguage = (typeof SUPPORTED_EXECUTION_LANGUAGES)[number];
+
 const EXECUTION_TIMEOUT_MS = 15_000;
+
+export function isValidPistonUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol === 'https:') return true;
+    if (
+      parsed.protocol === 'http:' &&
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
 
 const CODAPI_SANDBOX_MAP: Record<string, string> = {
   typescript: 'typescript',
@@ -267,6 +303,15 @@ export async function executeCode({
 
   const customPistonUrl = process.env.PISTON_API_URL?.trim();
   if (customPistonUrl) {
+    if (!isValidPistonUrl(customPistonUrl)) {
+      return {
+        ok: false,
+        stdout: '',
+        stderr: '',
+        error: 'Invalid execution backend URL configuration',
+        provider: 'piston',
+      };
+    }
     return executeViaPiston(
       customPistonUrl,
       normalizedLang,
