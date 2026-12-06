@@ -4,7 +4,7 @@
  * A real-time collaborative code editor supporting multiple programming languages.
  * Features:
  * - Real-time code synchronization across multiple users via WebSocket
- * - Code execution using Piston API (free, open-source)
+ * - Code execution via `/api/execute` (Codapi / Wandbox / Kotlin Playground, or optional `PISTON_API_URL`)
  * - Keyboard shortcuts for common actions
  * - Language syntax highlighting via Monaco Editor
  * - Debounced code updates to optimize network traffic
@@ -110,7 +110,7 @@ interface CodeEditorProps {
  * 
  * Main collaborative code editor component that handles:
  * - Real-time code synchronization
- * - Code execution via Piston API
+ * - Code execution via `/api/execute` (Codapi / Wandbox / Kotlin Playground, or optional `PISTON_API_URL`)
  * - Keyboard shortcuts
  * - Language switching
  * - File download/copy functionality
